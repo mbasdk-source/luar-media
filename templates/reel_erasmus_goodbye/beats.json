@@ -20,24 +20,14 @@
   8.4,
   9.0,
   9.6,
-  10.2,
-  10.8,
-  11.4,
-  12.0,
-  12.6,
-  13.2,
-  13.8,
-  14.4,
-  15.0
+  10.2
  ],
  "downbeats": [
   0.0,
   2.4,
   4.8,
   7.2,
-  9.6,
-  12.0,
-  14.4
+  9.6
  ],
  "sections": [
   {
@@ -45,32 +35,22 @@
    "beat": 0
   },
   {
-   "name": "chat",
+   "name": "luar",
    "beat": 4
   },
   {
-   "name": "quiet",
-   "beat": 8
-  },
-  {
-   "name": "luar",
-   "beat": 12
-  },
-  {
    "name": "end",
-   "beat": 20
+   "beat": 12
   }
  ],
  "bar_energy": [
-  0.121,
-  0.105,
-  0.0436,
-  0.1844,
-  0.1795,
-  0.1229
+  0.12,
+  0.1797,
+  0.1751,
+  0.1218
  ],
- "fit_inliers": 26,
+ "fit_inliers": 18,
  "fit_residual_ms": 0.0,
- "duration": 15.0,
+ "duration": 10.2,
  "source": "score.py: keys bed, D major, 100 bpm; grid exact by construction (notes placed on beat * 0.6 s)"
 }
