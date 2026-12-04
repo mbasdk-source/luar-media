@@ -10,18 +10,28 @@ const D = 'Display', UIF = 'UI';
 const S = FORMAT.safe;                         // 9x16: x 72, y 250, w 858, h 1240
 const X0 = S.x, XR = S.x + S.w, CX = W / 2;
 
-// Every visual accent: [beat, label, sfx, opts]. scripts/sfx.mjs voices them.
+// Cue times in SECONDS, set against the voice-over's word timings (audio/vo_words.json).
+// b() turns them into beats on the 0.6 s grid the springs run on.
+const b = (sec) => sec / 0.6;
+const CUE = {
+  slab: 1.96, answer: 2.02,            // VO "Leaving." 2.08
+  grow: [2.92, 3.31], turn: 3.1, crew: 3.16,   // VO "Plan the reunion." 3.20 - 4.40
+  turnOut: 4.38,
+  l1: 4.58,                            // VO "Luar finds the dates you're all free," 4.64
+  l2: 6.54,                            // VO "and the places you can all reach." 6.60
+  pill: 8.42, hop: 8.5,                // VO "Then you vote." 8.48 - 9.20
+  out: 9.16, pillOut: [9.22, 9.52], crewOut: [9.12, 9.36],
+  sky: [9.34, 9.64], moon: 9.61, zoom: 9.82,
+  word: 10.27,
+  tag1: 10.45,                         // VO "Your friends live everywhere." 9.60 - 11.12
+  tag2: 11.38,                         // VO "Meet somewhere." 11.44 - 12.40
+  url: 11.85, underline: [12.03, 12.39],
+};
+// Picture accents: [beat, label, sfx]. No sound effects in this cut: the voice is the only sound.
 const HITS = [
-  [0, 'hook question', 'tok', { pitch: 'F#4', gain: 0.22 }],
-  [1.75, 'leaving slab', 'thud', { gain: 0.24, pitch: 130, len: 0.3 }],
-  [3.85, 'slab fills the frame', 'whoosh', { len: 0.6, from: 400, to: 2600, gain: 0.17 }],
-  [4, 'plan the reunion', 'tok', { pitch: 'D5', gain: 0.24 }],
-  [5.5, 'Luar finds', 'tok', { pitch: 'F#5', gain: 0.2 }],
-  [7, 'and the places', 'tok', { pitch: 'E5', gain: 0.2 }],
-  [8.5, 'then you vote', 'pop', { pitch: 'A5', gain: 0.3 }],
-  [10.9, 'sky closes', 'whoosh', { len: 0.5, from: 2200, to: 500, gain: 0.13 }],
-  [12, 'logo lands', 'bell', { pitch: 'D6', gain: 0.2, verb: 0.35 }],
-  [13.3, 'url', null],
+  [0, 'hook question', null], [b(CUE.slab), 'leaving slab', null], [b(CUE.grow[1]), 'slab fills the frame', null],
+  [b(CUE.l1), 'Luar finds', null], [b(CUE.l2), 'and the places', null], [b(CUE.pill), 'then you vote', null],
+  [b(CUE.zoom) + 0.6, 'logo lands', null], [b(CUE.url), 'url', null],
 ];
 
 // ---------------------------------------------------------------- type helpers
@@ -84,7 +94,7 @@ function tile(ctx, cx, cy, size, moonK = 1) {
   ctx.restore();
 }
 
-// ---------------------------------------------------------------- S1 hook   (u 0..4)
+// ---------------------------------------------------------------- S1 hook
 const PATH = [[84, 392], [470, 120], [905, 276]];             // the flight out: a quadratic arc
 const qb = (t, i) => (1 - t) ** 2 * PATH[0][i] + 2 * (1 - t) * t * PATH[1][i] + t * t * PATH[2][i];
 const qd = (t, i) => 2 * (1 - t) * (PATH[1][i] - PATH[0][i]) + 2 * t * (PATH[2][i] - PATH[1][i]);
@@ -99,7 +109,7 @@ function hookGeom(ctx) {
 }
 function hookQuestion(ctx, u) {
   // the plane leaves: a dotted trail and a paper plane at its head
-  const q = 0.12 + 0.88 * E.outCubic(prog(u, 0, 3.4));
+  const q = 0.12 + 0.88 * E.outCubic(prog(u, 0, b(2.9)));
   ctx.fillStyle = C.muted;
   for (let i = 0; i <= 34; i++) {
     const t = i / 36;
@@ -121,7 +131,7 @@ function hookQuestion(ctx, u) {
 // slab levels out and grows until it is the whole frame; inside(ctx) paints the next scene in it.
 function hookAnswer(ctx, u, g = 0, inside = null) {
   const G = hookGeom(ctx), sl = G.slab;
-  const ks = springU(u, 1.7, SPRING.snappy);
+  const ks = springU(u, b(CUE.slab), SPRING.snappy);
   if (ks <= 0) return;
   const rot = -0.035 * (1 - g);
   ctx.save();
@@ -137,12 +147,12 @@ function hookAnswer(ctx, u, g = 0, inside = null) {
   const fade = 1 - prog(g, 0.02, 0.4);
   if (fade > 0) {
     ctx.globalAlpha = fade;
-    riseLine(ctx, ANSWER, X0 + 38, G.base, G.as, 700, D, C.ink, u, 1.8, { gap: 0.12, cfg: SPRING.bouncy });
+    riseLine(ctx, ANSWER, X0 + 38, G.base, G.as, 700, D, C.ink, u, b(CUE.answer), { gap: 0.12, cfg: SPRING.bouncy });
   }
   ctx.restore();
 }
 
-// ---------------------------------------------------------------- S2 plan the reunion: what Luar does   (u 4..12)
+// ---------------------------------------------------------------- S2 plan the reunion: what Luar does
 const TURN = ['Plan the', 'reunion.'];
 const L1 = ['Luar finds', 'the dates you’re', 'all free'], L2 = ['and the places', 'you can all reach.'];
 const CREW = [['M', [C.sky, C.ink]], ['K', [C.ink, C.cream]], ['A', [C.white, C.ink]], ['J', [C.sky, C.ink]], ['S', [C.ink, C.cream]], ['L', [C.white, C.ink]]];
@@ -154,11 +164,12 @@ function avatar(ctx, cx, cy, r, letter, [bg, fg]) {
 }
 function sceneLuar(ctx, u) {
   // the crew: six people pop in, and each hops when it is time to vote
-  const gone = E.inBack(prog(u, 10.2, 10.6), 1.6);
+  const gone = E.inBack(prog(u, b(CUE.crewOut[0]), b(CUE.crewOut[1])), 1.6);
   CREW.forEach(([l, col], i) => {
-    const k = springU(u, 3.7 + i * 0.09, SPRING.bouncy);
+    const k = springU(u, b(CUE.crew) + i * 0.09, SPRING.bouncy);
     if (k <= 0 || gone >= 1) return;
-    const hop = Math.max(0, Math.sin(Math.PI * prog(u, 8.5 + i * 0.12, 9.2 + i * 0.12))) * 46;
+    const h0 = b(CUE.hop) + i * 0.12;
+    const hop = Math.max(0, Math.sin(Math.PI * prog(u, h0, h0 + 0.7))) * 46;
     const cx = X0 + 46 + i * 108, cy = 400 - hop - gone * 520;
     ctx.save();
     ctx.translate(cx, cy + 46); ctx.scale(lerp(0.3, 1, k), lerp(0.3, 1, k)); ctx.translate(-cx, -(cy + 46));
@@ -169,19 +180,19 @@ function sceneLuar(ctx, u) {
 
   // the turn: as big as the hook, then it leaves upward for the answer
   const hs = Math.min(176, ...TURN.map((l) => fit(ctx, l, S.w, 176)));
-  if (u < 5.7) TURN.forEach((l, i) => riseLine(ctx, l, X0, 680 + i * hs * 1.04, hs, 700, D, C.ink, u, 3.6 + i * 0.2, { gap: 0.14, out: 5.0 + i * 0.06 }));
+  if (u < b(CUE.turnOut) + 0.7) TURN.forEach((l, i) => riseLine(ctx, l, X0, 680 + i * hs * 1.04, hs, 700, D, C.ink, u, b(CUE.turn) + i * 0.2, { gap: 0.14, out: b(CUE.turnOut) + i * 0.06 }));
 
   const size = Math.min(100, ...[...L1, ...L2].map((l) => fit(ctx, l, S.w, 100)));
   const lh = size * 1.15, y0 = 610;
-  L1.forEach((l, i) => riseLine(ctx, l, X0, y0 + i * lh, size, 700, D, C.ink, u, 5.38 + i * 0.18, { gap: 0.09, out: 10.2 + i * 0.05 }));
-  L2.forEach((l, i) => riseLine(ctx, l, X0, y0 + (3 + i) * lh + 30, size, 700, D, C.ink, u, 6.88 + i * 0.18, { gap: 0.09, out: 10.3 + i * 0.05 }));
+  L1.forEach((l, i) => riseLine(ctx, l, X0, y0 + i * lh, size, 700, D, C.ink, u, b(CUE.l1) + i * 0.18, { gap: 0.09, out: b(CUE.out) + i * 0.05 }));
+  L2.forEach((l, i) => riseLine(ctx, l, X0, y0 + (3 + i) * lh + 30, size, 700, D, C.ink, u, b(CUE.l2) + i * 0.18, { gap: 0.09, out: b(CUE.out) + 0.1 + i * 0.05 }));
 
   // "Then you vote." pops from its left edge; drops away before the sky closes
-  const kp = springU(u, 8.42, SPRING.bouncy);
+  const kp = springU(u, b(CUE.pill), SPRING.bouncy);
   if (kp > 0) {
     const pf = font(62, 500, D), label = 'Then you vote.';
     const pw = widthOf(ctx, label, pf, -1.2) + 112, ph = 132;
-    const py = y0 + 4 * lh + 30 + 74 + E.inBack(prog(u, 10.25, 10.75), 1.6) * (H - 900);
+    const py = y0 + 4 * lh + 30 + 74 + E.inBack(prog(u, b(CUE.pillOut[0]), b(CUE.pillOut[1])), 1.6) * (H - 900);
     ctx.save();
     ctx.translate(X0, py + ph / 2); ctx.scale(lerp(0.4, 1, kp), lerp(0.4, 1, kp)); ctx.translate(-X0, -(py + ph / 2));
     ctx.globalAlpha = clamp(kp * 3);
@@ -192,20 +203,20 @@ function sceneLuar(ctx, u) {
   }
 }
 
-// ---------------------------------------------------------------- S3 end card   (u 12..17)
+// ---------------------------------------------------------------- S3 end card
 // The frame becomes the logo: sky closes over the top half, the moon rises, and the giant tile
 // pulls back (log-space zoom) to the app icon.
 const LOCK = { k: 1.5, cy: 606 };                               // tile 432 px, centred on y 606
 function sceneEnd(ctx, u) {
-  const zp = springU(u, 11.35, SPRING.gentle);
+  const zp = springU(u, b(CUE.zoom), SPRING.gentle);
   const big = 2300, small = 288 * LOCK.k;
   const size = big * (small / big) ** zp, cy = lerp(H / 2, LOCK.cy, zp);
   fill(ctx, C.cream);
-  tile(ctx, CX, cy, size, springU(u, 11.0, SPRING.bouncy));
+  tile(ctx, CX, cy, size, springU(u, b(CUE.moon), SPRING.bouncy));
 
   // wordmark rises from behind its own baseline
   const top = LOCK.cy - small / 2;
-  const kw = springU(u, 12.1, SPRING.snappy);
+  const kw = springU(u, b(CUE.word), SPRING.snappy);
   if (kw > 0) {
     ctx.save();
     ctx.beginPath(); ctx.rect(0, top + (582 - 226.8) * LOCK.k - 16, W, (675.4 - 582) * LOCK.k + 32); ctx.clip();
@@ -215,20 +226,20 @@ function sceneEnd(ctx, u) {
     ctx.restore();
   }
   const ts = Math.min(62, fitSize(ctx, 'Your friends live everywhere.', 400, UIF, S.w, 62, 0));
-  riseLine(ctx, 'Your friends live everywhere.', CX, 1196, ts, 400, UIF, C.ink, u, 12.6, { track: 0, gap: 0.08, align: 'center' });
-  riseLine(ctx, 'Meet somewhere.', CX, 1196 + ts * 1.3, ts, 400, UIF, C.muted, u, 12.95, { track: 0, gap: 0.1, align: 'center' });
+  riseLine(ctx, 'Your friends live everywhere.', CX, 1196, ts, 400, UIF, C.ink, u, b(CUE.tag1), { track: 0, gap: 0.08, align: 'center' });
+  riseLine(ctx, 'Meet somewhere.', CX, 1196 + ts * 1.3, ts, 400, UIF, C.muted, u, b(CUE.tag2), { track: 0, gap: 0.1, align: 'center' });
 
   // Join the waitlist · luarapp.com
-  const uf = font(52, 500, UIF), a = 'Join the waitlist · ', b = 'luarapp.com';
-  const wa = widthOf(ctx, a, uf), wb = widthOf(ctx, b, uf), x = CX - (wa + wb) / 2, base = 1424;
-  const ku = springU(u, 13.3, SPRING.snappy);
+  const uf = font(52, 500, UIF), a = 'Join the waitlist · ', bb = 'luarapp.com';
+  const wa = widthOf(ctx, a, uf), wb = widthOf(ctx, bb, uf), x = CX - (wa + wb) / 2, base = 1424;
+  const ku = springU(u, b(CUE.url), SPRING.snappy);
   if (ku > 0) {
     ctx.save();
     ctx.beginPath(); ctx.rect(0, base - 56, W, 84); ctx.clip();
     setFont(ctx, uf);
     ctx.fillStyle = C.muted; ctx.fillText(a, x, base + (1 - ku) * 80);
-    ctx.fillStyle = C.ink; ctx.fillText(b, x + wa, base + (1 - ku) * 80);
-    const und = E.outCubic(prog(u, 13.6, 14.2));
+    ctx.fillStyle = C.ink; ctx.fillText(bb, x + wa, base + (1 - ku) * 80);
+    const und = E.outCubic(prog(u, b(CUE.underline[0]), b(CUE.underline[1])));
     ctx.fillRect(x + wa, base + 10, wb * und, 3.5);
     ctx.restore();
   }
@@ -239,23 +250,24 @@ M.film({
   fonts: [font(100, 700, D), font(60, 500, D), font(40, 400, UIF), font(40, 500, UIF), font(40, 700, UIF)],
   hits: HITS,
   draw(ctx, u) {
-    if (u < 4) {
-      // the hook; from 3.3 the slab under "Leaving." grows until it is the whole frame
+    if (u < b(CUE.grow[1]) + 0.05) {
+      // the hook; then the slab under "Leaving." grows until it is the whole frame
       fill(ctx, C.cream); hookQuestion(ctx, u);
-      const g = E.inOutCubic(prog(u, 3.3, 3.95));
+      const g = E.inOutCubic(prog(u, b(CUE.grow[0]), b(CUE.grow[1])));
       hookAnswer(ctx, u, g, g > 0 ? (c) => sceneLuar(c, u) : null);
-    } else if (u < 11.35) {
+    } else if (u < b(CUE.zoom)) {
       fill(ctx, C.peach); sceneLuar(ctx, u);
       // sky closes over the top half and the moon rises: the frame is turning into the tile
-      const sk = E.inOutCubic(prog(u, 10.55, 11.05));
+      const sk = E.inOutCubic(prog(u, b(CUE.sky[0]), b(CUE.sky[1])));
       if (sk > 0) {
         ctx.fillStyle = C.sky; ctx.fillRect(0, 0, W, (H / 2) * sk);
-        if (u > 11.0) {
+        if (u > b(CUE.moon)) {
+          const mk = springU(u, b(CUE.moon), SPRING.bouncy);
           ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, (H / 2) * sk); ctx.clip();
-          tile(ctx, CX, H / 2, 2300, springU(u, 11.0, SPRING.bouncy));
+          tile(ctx, CX, H / 2, 2300, mk);
           ctx.restore();
           ctx.save(); ctx.beginPath(); ctx.rect(0, H / 2, W, H / 2); ctx.clip();
-          tile(ctx, CX, H / 2, 2300, springU(u, 11.0, SPRING.bouncy));
+          tile(ctx, CX, H / 2, 2300, mk);
           ctx.restore();
         }
       }

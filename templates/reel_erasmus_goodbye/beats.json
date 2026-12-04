@@ -20,37 +20,25 @@
   8.4,
   9.0,
   9.6,
-  10.2
+  10.2,
+  10.8,
+  11.4,
+  12.0,
+  12.6,
+  13.2
  ],
  "downbeats": [
   0.0,
   2.4,
   4.8,
   7.2,
-  9.6
+  9.6,
+  12.0
  ],
- "sections": [
-  {
-   "name": "hook",
-   "beat": 0
-  },
-  {
-   "name": "luar",
-   "beat": 4
-  },
-  {
-   "name": "end",
-   "beat": 12
-  }
- ],
- "bar_energy": [
-  0.12,
-  0.1797,
-  0.1751,
-  0.1218
- ],
- "fit_inliers": 18,
+ "sections": [],
+ "bar_energy": [],
+ "fit_inliers": 23,
  "fit_residual_ms": 0.0,
- "duration": 10.2,
- "source": "score.py: keys bed, D major, 100 bpm; grid exact by construction (notes placed on beat * 0.6 s)"
+ "duration": 13.2,
+ "source": "no music in this cut: a plain 0.6 s grid; picture cues are set in seconds against the voice-over's word timings"
 }
