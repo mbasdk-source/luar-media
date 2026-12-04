@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luar - Erasmus goodbye</title>
+<style>
+  /* Two faces only. Stand-ins for the brand's Outfit / Instrument Sans (not installed here), same as the carousels. */
+  @font-face { font-family: Display; src: url(fonts/Poppins-Bold.ttf) format('truetype'); font-weight: 700; }
+  @font-face { font-family: Display; src: url(fonts/Poppins-Medium.ttf) format('truetype'); font-weight: 500; }
+  @font-face { font-family: UI; src: url(fonts/DMSans.ttf) format('truetype'); font-weight: 100 1000; }
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  canvas { display: block; max-width: 100vw; max-height: 100vh; width: auto; height: auto; }
+  #hud { position: fixed; left: 12px; bottom: 10px; font: 12px/1 ui-monospace, monospace; color: #888; }
+  .render #hud { display: none; }
+</style>
+</head>
+<body>
+<canvas id="film"></canvas>
+<div id="hud">space: play/pause · ←/→: step · click: scrub · ?format=9x16 to preview other formats</div>
+<script type="module" src="film.js"></script>
+</body>
+</html>
