@@ -24,6 +24,38 @@ What that means for every run:
 - **Keep learning.** When a run is unsure what works, look it up (current sources, dated 2026) before
   guessing, and record what you learned in the learning log.
 
+## Goal and milestones (Max, 9 Dec 2026)
+
+North star: **as many people as possible using Luar, and paying for Pro.** Followers, reach and
+sign-ups are leading signals toward that, never goals of their own. The milestones live in the hub
+document `meta/goals` (shown on the Goals tab), baseline 8 Dec 2026 (16 followers, 5 sign-ups,
+144 average Reel reach):
+
+| Milestone | Date | Targets |
+|---|---|---|
+| First traction | 31 Dec 2026 | 25 sign-ups, 60 followers, average Reel reach 400 |
+| The Erasmus moment | 31 Jan 2027 | 100 sign-ups, 200 followers, average Reel reach 1,000 |
+| Launch-ready audience | 28 Feb 2027 | 300 sign-ups, 50 of them from a friend's shared link, 500 followers |
+| Launch: groups using the app | launch + 30 days (about 30 Apr 2027) | 500 sign-ups, 150 people who started or joined a trip, 1,000 followers |
+| First paying customers | about 30 Jun 2027 | 300 active users, 30 paying Pro subscribers |
+
+These are estimates from a standing start, not benchmarks. Recalibrate them on 28 Dec once new Reels
+have real numbers, and after that only with a dated reason in the learning log.
+
+**Pace check (every Monday review):**
+1. Update each metric's `current` in `meta/goals` (sign-ups: total from public.waitlist; shareSignups:
+   utm_source=waitlist_share; followers and average Reel reach from Windsor; active users and paying
+   only after launch).
+2. Pace = base + (target - base) x share of the milestone's time gone. Status: `done` when every target
+   is met, `ahead` at 110% of pace or more, `on-track` from 85%, `behind` below 85%, `later` before
+   the milestone starts. Write the status and a one-line `note` on the active milestone.
+3. Write `paceNote` (two sentences for Max: are we on pace, and what changes this week because of it)
+   and `updatedAt`.
+4. If behind, change the plan the same week: diagnose the stuck stage (reach, follow conversion,
+   sign-up conversion, sharing) and move content, the Story, the profile or the paid budget toward
+   it. Say what you changed in weeks/ changes. Never fix pace with fake engagement or bought
+   followers.
+
 ## How Instagram distributes content (sources dated 2025-2026)
 
 1. **Reach comes from non-followers.** Reels and Explore are recommendation surfaces. At our size,
