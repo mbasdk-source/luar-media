@@ -64,16 +64,16 @@ formats are tested against it, one variable at a time, with the same hook qualit
 | Format | What it looks like | Rules |
 |---|---|---|
 | A. Layout (base) | Text and chat cards on brand colours | As now |
-| B. Scenery | Real-looking cities, trains, airports, sunsets with the on-screen text over them | Prefer Max's own clips from Dropbox Luar > Marketing > video (only if the cloud can download them); otherwise generated scenery, labelled AI |
+| B. Scenery | Cities, trains, airports, sunsets with the on-screen text over them | Generated with ElevenLabs (Max has no clips), labelled AI |
 | C. AI people | At most one Reel in the test: friends in different places, stylised, not hyper-realistic faces | Always published with the AI info label; nobody who looks like a real person; diverse, fits the city |
 
 **B-style reference, "window + group chat" (Max, 9 Dec):** warm, grainy, slightly dark footage looking
 out of a train window (or a bus, plane or airport at dusk), with group-chat bubbles from named friends
 in different cities layered on top, one bubble at a time, read by the voice-over. Max saw it in a
 home-swap app's ad and liked it. Build it in Luar's own look: our colours, fonts and chat-bubble
-style, our end card. Never copy another brand's layout, names, lines or colours one to one. Best
-footage is Max's own phone clip (sent to the project chat; Dropbox downloads are blocked from the
-cloud); otherwise generated footage, labelled AI.
+style, our end card. Never copy another brand's layout, names, lines or colours one to one. Max has
+no footage (9 Dec): generate it with ElevenLabs (9:16, no faces, price it first) and label it AI.
+Don't ask him for clips unless he offers.
 
 Slots: 13 Dec B, 17 Dec A, 20 Dec A, 27 Dec B, 3 Jan C, then the weekly review decides. A format wins
 on sends per reach first, then average watch time, then profile visits and sign-ups. Judge on the
