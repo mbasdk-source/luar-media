@@ -56,6 +56,22 @@ have real numbers, and after that only with a dated reason in the learning log.
    it. Say what you changed in weeks/ changes. Never fix pace with fake engagement or bought
    followers.
 
+## Format test, 13 Dec 2026 to 10 Jan 2027 (decided 9 Dec)
+
+The current text-and-chat layout stays the base: it is recognisable and cheap to make. Two other
+formats are tested against it, one variable at a time, with the same hook quality and end card:
+
+| Format | What it looks like | Rules |
+|---|---|---|
+| A. Layout (base) | Text and chat cards on brand colours | As now |
+| B. Scenery | Real-looking cities, trains, airports, sunsets with the on-screen text over them | Prefer Max's own clips from Dropbox Luar > Marketing > video (only if the cloud can download them); otherwise generated scenery, labelled AI |
+| C. AI people | At most one Reel in the test: friends in different places, stylised, not hyper-realistic faces | Always published with the AI info label; nobody who looks like a real person; diverse, fits the city |
+
+Slots: 13 Dec B, 17 Dec A, 20 Dec A, 27 Dec B, 3 Jan C, then the weekly review decides. A format wins
+on sends per reach first, then average watch time, then profile visits and sign-ups. Judge on the
+review of 11 Jan 2027 (at least two Reels per format where possible; the holiday dip 24-26 Dec counts
+against nothing). Write the winner and why into this section and plan the next month with it.
+
 ## How Instagram distributes content (sources dated 2025-2026)
 
 1. **Reach comes from non-followers.** Reels and Explore are recommendation surfaces. At our size,
