@@ -80,6 +80,36 @@ on sends per reach first, then average watch time, then profile visits and sign-
 review of 11 Jan 2027 (at least two Reels per format where possible; the holiday dip 24-26 Dec counts
 against nothing). Write the winner and why into this section and plan the next month with it.
 
+## Reach direction (Max approved 11 Dec 2026)
+
+Why: content quality is fine, distribution isn't. On 11 Dec we had 8 of the 25 sign-ups due by 31 Dec,
+each Reel reached about 150 people, and all 31 clicks to the website came from the ad, none from
+organic posts. The 10 Dec "what is Luar" explainer Stories (Europe map, direct flights, fair price)
+were the one clear win. Three standing changes:
+
+1. **Lead with explaining Luar.** At least 3 of every 4 feed Reels are concrete explainers of exactly
+   what Luar does: the real Europe map with the friends' cities, a weekend you're all free, direct
+   flights for everyone, a fair price for the whole group, and the real steps (start a trip, invite the
+   group, everyone marks the days they're free, Luar suggests places, you vote). A joke can be the hook,
+   never the whole Reel. No invented routes, prices or features. Reuse the explainer map render
+   (stories/2026-12-10-what-is-luar) and the "What is Luar" Reel template.
+2. **Founder Stories on Max's personal Instagram, every 1-2 weeks.** People trust a person more than a
+   brand account with 20 followers, and Max's own Story on 10 Dec reached real friends. Format
+   "Founder Story (you post, on your personal Instagram)", 20:30, two frames: a real photo of Max with
+   his friends plus his own words, then the explainer map with a link sticker to luarapp.com. Write
+   text blocks as copies with a Copy button; leave blanks for facts only Max knows and never invent his
+   story. First one: Mon 14 Dec 2026.
+3. **About 10 minutes a day of comments from @luarapp.app** under big travel, airline, train,
+   hostel and Erasmus/study-abroad accounts. The "Luar daily comments" run (08:07 Madrid) writes 5
+   ready-to-paste comments a day into the hub (outreach/), each with an alternative; Max posts them and
+   taps Done or Skip. Rules: no links, no app pitch, no hashtags, 8-25 words, funny or useful, harms
+   nobody, never the same line twice, best within an hour of the account's post. Accounts Max skips
+   twice in a row are dropped (meta/outreach).
+
+The Monday review judges all three every week: explainer vs other Reels on sends per reach and
+sign-ups, comments posted vs profile visits and follows, and sign-ups in the 48 hours after each
+founder Story. Anything not earning its time gets cut, with the reason logged.
+
 ## How Instagram distributes content (sources dated 2025-2026)
 
 1. **Reach comes from non-followers.** Reels and Explore are recommendation surfaces. At our size,
@@ -130,8 +160,10 @@ against nothing). Write the winner and why into this section and plan the next m
   beats more: don't add slots until a Reel reaches at least 500 people.
 - Reply to comments within hours (the comment check runs three times a day). Early replies feed the
   post's first-hour signals.
-- Pre-launch rhythm: mostly "this is your friend group" content that earns sends; about one in four
-  posts shows the product or asks for the waitlist directly.
+- Pre-launch rhythm (changed 11 Dec 2026): mostly concrete explainers of what Luar does, opened with
+  a relatable "this is your friend group" hook; about one in four Reels is pure relatable content.
+- Every day: 5 comments from @luarapp.app (outreach/). Every 1-2 weeks: a founder Story on Max's
+  personal account.
 
 ## Pre-launch growth levers (in priority order)
 
