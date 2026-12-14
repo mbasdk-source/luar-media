@@ -110,6 +110,21 @@ The Monday review judges all three every week: explainer vs other Reels on sends
 sign-ups, comments posted vs profile visits and follows, and sign-ups in the 48 hours after each
 founder Story. Anything not earning its time gets cut, with the reason logged.
 
+**Lessons from the numbers, 14 Dec 2026 (weekly review):**
+
+- The first frame is everything, and both new Reels lost it. "2026 in review" (11 Dec, text cards):
+  66% skipped in the first 3 seconds, 4.0 s watched of 21.7 s, 0 sends from 100 reached. "Sunset
+  before five" (13 Dec, train-window scenery): 90% skipped, 3.6 s watched, 0 sends from 58 reached
+  on day one. The older Reels that opened on named cities did better (58% skip, 3-7% sends). Rule:
+  frame 0 shows the friends' named cities on the Europe map in large type, readable in under a
+  second; scenery or a chat bubble can sit behind it, never instead of it.
+- Concrete explainers are the only thing that got sent this week: the 10 Dec "what is Luar" Stories
+  (map, direct flights, fair price) earned all 5 of the week's shares. Keep 3 of 4 Reels explainers.
+- A Reel shorter than 15 s is the default until average watch time passes 6 s; ours lose people
+  long before 20 s.
+- No Instagram ranking change was confirmed by Instagram or Meta in the week to 14 Dec (searched
+  14 Dec; only unsourced roundups).
+
 ## How Instagram distributes content (sources dated 2025-2026)
 
 1. **Reach comes from non-followers.** Reels and Explore are recommendation surfaces. At our size,
