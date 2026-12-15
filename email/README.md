@@ -32,3 +32,24 @@ and the same colours, fonts and drawings. No new logo was drawn.
 ## Previews
 
 Mobile renders are in the project files folder `email/` (`welcome-brevo-mobile.png`, `newsletter-issue-01-brevo-mobile.png`).
+
+## n8n + Brevo setup (built 15 Dec 2026, both workflows OFF)
+
+Workflows in n8n (luarapp.app.n8n.cloud), both inactive:
+- **Luar waitlist welcome (Airtable)** `G0V6PdFxvH5dKFkk`: every 5 min, new Contacts with empty "Welcome Email" get the Brevo welcome template, then Sent/Failed is written back.
+- **Luar newsletter list sync (Airtable to Brevo)** `u9Bo15pnTYXhKwhz`: hourly, Contacts with "Newsletter" = Confirmed and "In Brevo List" unticked are added to the Brevo newsletter list, then ticked.
+- Issues are sent from Brevo's campaign editor to that list (free plan: 300 emails a day). Brevo handles unsubscribes itself and never re-adds an unsubscribed contact.
+
+Airtable Contacts got two fields for this: **Newsletter** (Confirmed / Unsubscribed) and **In Brevo List** (checkbox).
+Only mark Newsletter = Confirmed for people who confirmed by double opt-in on the site.
+
+### One-time setup (free)
+1. Brevo: create the free account; Senders, Domains → add and authenticate `luarapp.app` (DNS records); add the sender (name "Luar", a mailbox someone reads).
+2. Brevo: Transactional → Templates → paste `welcome-brevo.html` → note the template ID. Contacts → Lists → create "Luar Postcard" → note the list ID.
+3. Brevo: SMTP & API → create an API key.
+4. n8n: Credentials → add **Brevo** (API key) and **Airtable** (personal access token for the "Waitlist & Marketing Hub" base). Pick them on every node of both workflows.
+5. n8n: in the welcome workflow set the template ID (node "Send welcome via Brevo"); in the sync set the list ID (node "Add to Brevo newsletter list").
+
+### Before switching on
+- Welcome: the app already sends its own thank-you to every sign-up. Switch that off first (luarapp change) or people get two. Move the Created cut-off date in "Find unwelcomed contacts" to the switch-on moment.
+- Newsletter: nothing fills "Newsletter" automatically yet. Consent lives in the app's database (`waitlist.news_confirmed_at`); the site's Airtable sync needs to carry it (luarapp change), or set it by hand.
