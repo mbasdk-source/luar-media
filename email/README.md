@@ -35,6 +35,13 @@ Mobile renders are in the project files folder `email/` (`welcome-brevo-mobile.p
 
 ## n8n + Brevo setup (built 15 Dec 2026, both workflows OFF)
 
+**Kill switch is ON (15 Dec, Max's ask).** Nothing can reach Brevo, even if a workflow is activated or credentials are added:
+- Welcome workflow: "Send welcome via Brevo", "Mark welcome Sent" and "Mark welcome Failed" are disabled.
+- Newsletter sync: "Add to Brevo newsletter list" and "Tick In Brevo List" are disabled.
+The Airtable write-back nodes are disabled too, because a disabled n8n node passes items straight through and would otherwise mark contacts Sent without sending.
+
+**To switch on later:** finish the one-time setup below, then in each workflow select the disabled nodes, press D (or right-click → Activate) to re-enable them, save, and toggle the workflow Active.
+
 Workflows in n8n (luarapp.app.n8n.cloud), both inactive:
 - **Luar waitlist welcome (Airtable)** `G0V6PdFxvH5dKFkk`: every 5 min, new Contacts with empty "Welcome Email" get the Brevo welcome template, then Sent/Failed is written back.
 - **Luar newsletter list sync (Airtable to Brevo)** `u9Bo15pnTYXhKwhz`: hourly, Contacts with "Newsletter" = Confirmed and "In Brevo List" unticked are added to the Brevo newsletter list, then ticked.
