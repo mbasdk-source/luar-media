@@ -122,6 +122,29 @@ founder Story. Anything not earning its time gets cut, with the reason logged.
   (map, direct flights, fair price) earned all 5 of the week's shares. Keep 3 of 4 Reels explainers.
 - A Reel shorter than 15 s is the default until average watch time passes 6 s; ours lose people
   long before 20 s.
+
+## December adjustments (Max approved 17 Dec 2026)
+
+Why: on the last review we had 8 of the 25 sign-ups due by 31 Dec, and organic Reels reached about 120
+people each against a goal of 200+. Most viewers skipped the feed Reels and nobody sent them. The paid
+"What is Luar" Story ad (link clicks, 3-slide image carousel, Stories placement, broad UK/IE/ES/DE)
+brought 36 site clicks at EUR 0.11 each, and the explainer Stories earned all our shares.
+
+1. **Paid budget goes into explainer Story ads, not Reel boosts (from January 2027).** Shape that works:
+   traffic campaign, LINK_CLICKS goal (no LANDING_PAGE_VIEWS: there's no pixel), Stories placement
+   only, a 3-slide explainer image carousel (Europe map with named cities, direct flights, fair price,
+   the real steps), CTA Sign up to luarapp.app with a utm_campaign per ad. Judge on cost per click and
+   sign-ups by utm. Don't propose Reel boosts or engagement/profile-visit campaigns; the IG-Reel
+   engagement ad of 13 Dec never delivered. Still at most the monthly cap Max set, and every spend
+   still needs Max's yes. The already-approved EUR 10 boost of the 17 Dec "What is Luar" Reel
+   (18 Dec) runs as planned; it is the last Reel boost.
+2. **Every Reel is under 15 seconds, and frame 0 shows the Europe map with the friends' named cities
+   in large type**, readable in under a second. This is a hard rule now, not just a default: a build
+   that comes out at 15 s or longer is cut before it goes to review. Scenery, a chat bubble or a joke
+   can sit behind the map, never instead of it.
+3. **Daily comment lists stay** (Max has time for them in the next two weeks). The "cut if still 0 on
+   21 Dec" check is dropped; the Monday review judges them on comments posted vs profile visits and
+   follows as before.
 - No Instagram ranking change was confirmed by Instagram or Meta in the week to 14 Dec (searched
   14 Dec; only unsourced roundups).
 
@@ -190,8 +213,9 @@ founder Story. Anything not earning its time gets cut, with the reason logged.
    lives furthest away.
 4. **Referral:** the waitlist's "send this to your group" step (utm_source=waitlist_share) turns one
    sign-up into a group. Mention it in sign-up posts.
-5. **Paid, small and only on proven posts:** boost the Reel with the best sends per reach, never an
-   old ad. At most 20 EUR a month, each spend needs Max's yes.
+5. **Paid, small, on explainer Story ads:** link-click Story ads with the explainer carousel (see
+   "December adjustments"), not Reel boosts, never an old ad. Within Max's monthly cap, each spend
+   needs Max's yes.
 6. **Later:** collaborations with Erasmus / study-abroad creators (needs consent and Max's yes).
 
 ## Measure (every Monday)
