@@ -75,7 +75,24 @@ const place = (name, votes, top) => `<div class="card" style="padding:34px 40px;
 const hw3 = `<div class="s"><div class="vis"><div style="width:840px;display:flex;flex-direction:column;gap:26px">
   ${place('Rome', [['A', 'b'], ['M', 'p'], ['S', 'p']], true)}${place('Lisbon', [], false)}${place('Milan', [], false)}
   </div></div>
-  <div class="txt"><div class="step">3</div><h1>Luar finds three places.<br>You vote.</h1><p>Direct flights for everyone, a fair price for the group. Then the reveal: you’re going.</p></div></div>`;
+  <div class="txt"><div class="step">3</div><h1>Three places.<br>You vote.</h1><p>Each one has direct flights for all of you and a fair price for the group.</p></div></div>`;
+
+
+// ---- How it works 4: the reveal
+const hw4 = `<div class="s"><div class="vis"><div class="card" style="width:820px;text-align:center;background:${PEACH};padding:70px 48px">
+  <div class="lbl" style="color:${INK}">You’re going to</div>
+  <div style="font:500 150px/1 Outfit;margin-top:20px">Rome</div>
+  <div style="font:500 40px/1.2 'Instrument Sans';margin-top:30px">14–16 May · all free · all can reach it</div>
+  <div style="display:flex;justify-content:center;margin-top:44px">${avs([['A', 'b'], ['M', 'b'], ['S', 'b']])}</div>
+  </div></div>
+  <div class="txt"><div class="step">4</div><h1>The reveal.</h1><p>Everyone finds out together. It’s a trip now, not a “we should”.</p></div></div>`;
+
+// ---- What is Luar 1: the idea (sky ground, so it never looks like a step)
+const wil1 = `<div class="s" style="background:${SKY}">
+  <img src="${tile}" style="position:absolute;left:400px;top:330px;width:280px;height:280px;border-radius:64px;box-shadow:0 0 0 10px ${BG}">
+  <div style="position:absolute;left:0;right:0;top:680px;text-align:center;font:500 130px/1 Outfit;letter-spacing:-0.01em">luar</div>
+  <div class="txt" style="top:900px"><h1>Trips for friends who live in different cities.</h1>
+  <p style="color:${INK}">You bring the group.<br>Luar finds the place.</p></div></div>`;
 
 // ---- Waitlist 1: join (Max adds a link sticker in the gap)
 const arrow = `<svg width="70" height="90" viewBox="0 0 70 90" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M35 6v74M10 56l25 26 25-26"/></svg>`;
@@ -114,7 +131,7 @@ const ticket = `<svg width="320" height="320" viewBox="0 0 100 100" fill="none" 
 const cover = (bg, icon) => `<div class="s cover" style="background:${bg}">${icon}</div>`;
 
 const frames = [
-  ['how-it-works-1', hw1], ['how-it-works-2', hw2], ['how-it-works-3', hw3],
+  ['what-is-luar-1', wil1], ['how-it-works-1', hw1], ['how-it-works-2', hw2], ['how-it-works-3', hw3], ['how-it-works-4', hw4],
   ['waitlist-1', wl1], ['waitlist-2', wl2],
   ['cover-what-is-luar', cover(SKY, moon)], ['cover-how-it-works', cover(PEACH, route)], ['cover-waitlist', cover(SKY, ticket)],
 ];
