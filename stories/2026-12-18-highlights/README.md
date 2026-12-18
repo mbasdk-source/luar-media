@@ -4,7 +4,7 @@ Pinned Highlights on @luarapp.app, so visitors from the "What is Luar" boost (18
 
 | Highlight | Frames (post as Stories in this order) | Cover |
 |---|---|---|
-| What is Luar | what-is-luar-1 (new), what-is-luar-2 and -3 (the 10 Dec map frames) | cover-what-is-luar.png |
+| What is Luar | what-is-luar-1 (new), what-is-luar-2 and -3 (the 10 Dec map frames), what-is-luar-4 (slogan lockup, `node build-slogan.js`) | cover-what-is-luar.png |
 | How it works | how-it-works-1..4 (numbered steps: share link, free days, three places + vote, reveal) | cover-how-it-works.png |
 | Waitlist (optional) | waitlist-1 (link sticker to luarapp.app), waitlist-2 (link sticker to luarapp.app/go) | cover-waitlist.png |
 
