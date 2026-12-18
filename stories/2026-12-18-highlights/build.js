@@ -31,7 +31,7 @@ const avs = (list, size = 96, overlap = 22) => `<div style="display:flex">${list
 // ---- How it works 1: start a trip, share one link
 const hw1 = `<div class="s"><div class="vis"><div class="card" style="width:800px">
   <div class="lbl">New trip</div>
-  <div style="font:500 60px/1.15 Outfit;margin-top:10px">Weekend with the Erasmus crew</div>
+  <div style="font:500 60px/1.15 Outfit;margin-top:10px">Our long weekend away</div>
   <div style="margin-top:44px;background:${BG};border-radius:28px;padding:28px 32px">
     <div class="lbl">Your invite link</div>
     <div style="font:500 40px/1.2 'Instrument Sans';margin-top:8px">luarapp.app/invite/…</div>
