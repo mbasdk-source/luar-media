@@ -148,6 +148,22 @@ brought 36 site clicks at EUR 0.11 each, and the explainer Stories earned all ou
 - No Instagram ranking change was confirmed by Instagram or Meta in the week to 14 Dec (searched
   14 Dec; only unsourced roundups).
 
+## Messaging direction: aspirational, not the problem (Max, 19 Dec 2026)
+
+> "Let's not always talk about the group chat and the problem but just about what they will do next
+> year with regards to travel and groups and that it would be easier to do with us."
+
+- Lead most posts with the trip the group will take (a bachelor party, a weekend away, a marathon trip,
+  an Erasmus reunion, a birthday weekend), and show that planning it together is easier with Luar.
+- Group-chat pain ("47 messages", "the trip that died in the chat") is at most an occasional angle, not
+  the default hook. Don't open two Reels in a row on it.
+- Luar isn't only for students: mix occasions so any group of friends sees itself; Erasmus is one of
+  several, never the only one.
+- The frame-0 rule still holds (Europe map, named cities in big type, under 15 s). The aspiration goes
+  on top of it: routes meeting in a place, the occasion in big type.
+- Launch wording: "Launching early 2027" (Max's words). No dated promises beyond that.
+- First Reel in this direction: posts/2026-12-27-2027-trips (template templates/reel_2027_trips/).
+
 ## How Instagram distributes content (sources dated 2025-2026)
 
 1. **Reach comes from non-followers.** Reels and Explore are recommendation surfaces. At our size,
@@ -198,8 +214,8 @@ brought 36 site clicks at EUR 0.11 each, and the explainer Stories earned all ou
   beats more: don't add slots until a Reel reaches at least 500 people.
 - Reply to comments within hours (the comment check runs three times a day). Early replies feed the
   post's first-hour signals.
-- Pre-launch rhythm (changed 11 Dec 2026): mostly concrete explainers of what Luar does, opened with
-  a relatable "this is your friend group" hook; about one in four Reels is pure relatable content.
+- Pre-launch rhythm (changed 11 Dec 2026, tone updated 19 Dec): mostly concrete explainers of what Luar does, opened with
+  a relatable "this is your friend group" hook or an aspirational "your group's next trip" hook (not the group-chat problem by default); about one in four Reels is pure relatable content.
 - Every day: 5 comments from @luarapp.app (outreach/). Every 1-2 weeks: a founder Story on Max's
   personal account.
 
