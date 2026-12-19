@@ -3,6 +3,9 @@
 // Erasmus reunion), each drawn as dotted routes meeting in one place. No group-chat pain, no prices, no flight claims.
 // Map: world-atlas 50m + d3-geo, same look as the other map Reels. Needs `npm i d3-geo topojson-client world-atlas`.
 const fs=require('fs'),path=require('path'),d3=require('d3-geo'),topo=require('topojson-client');
+// Variant: `node build.js` = A (frame 0 is the map), `node build.js b` = B (19 Dec, Max asked for a stronger hook on its own
+// screen before the map: "4 trips your group should take in 2027" on a dark full screen, then a circle wipe into the map).
+const B=process.argv[2]==='b';
 const w=require('world-atlas/countries-50m.json');
 const W=1080,H=900;
 const proj=d3.geoConicConformal().parallels([40,56]).rotate([-6,0]).center([0,46.5]).scale(2000).translate([W/2,H/2]).clipExtent([[-20,-20],[W+20,H+20]]);
@@ -27,7 +30,7 @@ T.forEach((d,ti)=>F.forEach((f,fi)=>{const pts=arc(f.p,d.p);R[ti+'_'+fi]=pts;
   routes+=pts.slice(1,-1).map((q,j)=>`<circle id="r${ti}_${fi}_${j}" cx="${q[0]}" cy="${q[1]}" r="6" fill="${f.col}" opacity="0"/>`).join('')}));
 const dot=(f,n)=>`<div id="d${n}" class="dot" style="left:${f.p[0]}px;top:${f.p[1]}px;background:${f.col}">${f.i}</div><div class="city ${f.side}" style="left:${f.p[0]}px;top:${f.p[1]}px">${f.k}</div>`;
 const pin=(d,n)=>`<div id="p${n}" class="pin" style="left:${d.p[0]}px;top:${d.p[1]}px"><span>${d.e}</span></div><div id="pl${n}" class="plab ${d.s||''}" style="left:${d.p[0]}px;top:${d.p[1]}px">${d.k}</div>`;
-const chips=T.map((d,n)=>`<div id="c${n}" class="chip"><div class="em">${d.e}</div><div class="on">${d.o}</div><div class="in">in ${d.k}</div></div>`).join('');
+const chips=T.map((d,n)=>`<div id="c${n}" class="chip">${B?`<div class="num">${n+1}/4</div>`:''}<div class="em">${d.e}</div><div class="on">${d.o}</div><div class="in">in ${d.k}</div></div>`).join('');
 const html=`<!DOCTYPE html><html><head><meta charset="utf-8">
 <!-- Luar Reel "Where's your group going in 2027?" (27 Dec 2026). Cues follow the voice-over word timings in cues.json (VO at 1.1x). -->
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
@@ -50,15 +53,22 @@ h1{margin:0;font:600 100px/1.05 Outfit;letter-spacing:-0.02em}
 .chip .em{margin-top:34px;font:96px/1 "Noto Color Emoji"}
 .chip .on{margin-top:22px;font:600 80px/1 Outfit;letter-spacing:-0.015em}
 .chip .in{margin-top:18px;font:500 48px/1 "Instrument Sans";color:#8A8279}
+#hook{position:absolute;inset:0;z-index:20;background:#3F3931;color:#FAF8F4;text-align:center}
+#hook .l1{position:absolute;left:0;right:0;top:470px;font:600 96px/1.08 Outfit;letter-spacing:-0.02em}
+#hook .yr{position:absolute;left:0;right:0;top:720px;font:600 400px/1 Outfit;letter-spacing:-0.04em;color:#E3C26F}
+#hook .row{position:absolute;left:0;right:0;top:1230px;display:flex;justify-content:center;gap:34px}
+#hook .row i{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 72px/1 Outfit;font-style:normal;color:#3F3931}
+.chip .num{position:absolute;left:36px;top:30px;font:600 40px/1 Outfit;color:#8A8279}
 #launch{position:absolute;z-index:5;left:0;right:0;top:1350px;text-align:center;opacity:0}
 #launch span{display:inline-block;background:#3F3931;color:#FAF8F4;border-radius:60px;padding:30px 56px;font:600 64px/1 Outfit;letter-spacing:-0.01em}
 </style></head><body>
-<div id="t1" class="txt" style="top:90px"><h1>Where&rsquo;s your group<br>going in 2027?</h1></div>
+${B?'<div id="t1" class="txt" style="top:110px"><h1 style="font-size:84px">4 trips your group<br>should take in 2027</h1></div>':'<div id="t1" class="txt" style="top:90px"><h1>Where&rsquo;s your group<br>going in 2027?</h1></div>'}
 <div id="t2" class="txt" style="top:120px"><h1>Plan them<br>together.</h1></div>
 <div id="map" class="map"><svg class="mapsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${land}" fill="#E8DFD1"/><path d="${borders}" fill="none" stroke="#FAF8F4" stroke-width="2.5"/></svg>
 <svg class="routes" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${routes}</svg>
 ${F.map(dot).join('')}${T.map(pin).join('')}</div>
 ${chips}
+${B?`<div id="hook"><div class="l1"><span style="color:#E3C26F">4 trips</span> your group<br>should take in</div><div class="yr" id="yr">2027</div><div class="row">${F.map((f,n)=>`<i id="hn${n}" style="background:${f.col}">${n+1}</i>`).join('')}</div></div>`:''}
 <div id="launch"><span>Launching early 2027</span></div>
 <script>
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pr=(t,a,b)=>cl((t-a)/(b-a));
@@ -67,10 +77,15 @@ const $=id=>document.getElementById(id);
 function rise(el,t,t0,d=0.35,dy=50,fade=1){const k=out(pr(t,t0,t0+d));el.style.opacity=k*fade;el.style.transform=\`translateY(\${(1-k)*dy}px)\`}
 const NR=${N-1};
 // cue times (s), from cues.json at 1.1x: the four trips, "Plan them together", "Launching early 2027", end of picture
-const O=[2.27,3.42,4.51,5.79],C={plan:7.27,launch:8.58,end:10.25};
+const B=${B};
+const O=B?[2.82,3.84,4.87,6.0]:[2.27,3.42,4.51,5.79],C=B?{plan:7.41,launch:8.38,end:10.2}:{plan:7.27,launch:8.58,end:10.25};
 window.setT=function(t){
+  // B: hook screen (readable at frame 0), the numbers bounce, then a circle wipe opens onto the map
+  if(B){const h=$('hook'),w=out(pr(t,O[0]-0.35,O[0]+0.05));h.style.display=w>=1?'none':'block';
+    h.style.clipPath=\`circle(\${(1-w)*120}% at 50% 62%)\`;$('yr').style.transform=\`scale(\${1+0.04*out(pr(t,0,2.5))})\`;
+    [0,1,2,3].forEach(i=>{$('hn'+i).style.transform=\`translateY(\${-18*Math.max(0,Math.sin(Math.PI*pr(t,0.3+i*0.18,0.65+i*0.18)))}px)\`})}
   // frame 0: the question in big type over the map with the four friends' named cities
-  $('t1').style.opacity=1-pr(t,C.plan-0.25,C.plan);
+  $('t1').style.opacity=(B?out(pr(t,O[0]-0.05,O[0]+0.3)):1)*(1-pr(t,C.plan-0.25,C.plan));
   [0,1,2,3].forEach(i=>{$('d'+i).style.transform=\`scale(\${1+0.04*Math.sin(t*3+i*2)})\`});
   // each trip: dotted routes from all four cities meet at the destination, the trip card pops in below
   for(let n=0;n<4;n++){
@@ -92,5 +107,5 @@ window.setT=function(t){
 };
 setT(0);
 </script></body></html>`;
-fs.writeFileSync(path.join(__dirname,'film.html'),html);
+fs.writeFileSync(path.join(__dirname,B?'film_b.html':'film.html'),html);
 console.log(F.map(f=>f.k+' '+f.p).join(' | '),'||',T.map(d=>d.k+' '+d.p).join(' | '));
