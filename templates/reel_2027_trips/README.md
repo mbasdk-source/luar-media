@@ -15,3 +15,6 @@ Max liked A and asked for an even stronger hook, possibly a separate screen befo
 - `node build.js b` writes `film_b.html`; `node render.js b` renders `f_b/`; `assemble_b.sh` writes `reel_b.mp4` (14.7 s, -14.4 LUFS).
 - `vo_b_raw_1x.mp3` is the ElevenLabs take (98 credits). `vo_b.mp3` is that take with the pauses tightened to 0.2 s (silencedetect at -40 dB) and sped to 1.12x. Lines start at 0, 2.82, 3.84, 4.87, 6.0, 7.41, 8.38 and 10.29 s.
 - B breaks the playbook's "map on frame 0" rule on purpose: Max asked for a screen before the map. The map is in by 2.9 s.
+
+### 20 Dec rework (Max's feedback)
+Max sent B back: "Plan them together" could read as planning all four trips at once. The closing line is now "Plan your group trip with Luar." on screen and in the voice-over (new one-take ElevenLabs generation ZCdYJVdRnUX7MGX9hDdR, 104 credits, pauses tightened, 1.16x). Cues: 0, 2.75, 3.78, 4.83, 5.98, 7.35, 8.9; picture 10.58 s; the end card is cut at 4.2 s (1.5 s after its waitlist line) to stay under 15 s: 14.77 s, -14.3 LUFS. Version A still says "Plan them together" and is not for publishing.

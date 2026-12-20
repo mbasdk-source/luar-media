@@ -63,7 +63,7 @@ h1{margin:0;font:600 100px/1.05 Outfit;letter-spacing:-0.02em}
 #launch span{display:inline-block;background:#3F3931;color:#FAF8F4;border-radius:60px;padding:30px 56px;font:600 64px/1 Outfit;letter-spacing:-0.01em}
 </style></head><body>
 ${B?'<div id="t1" class="txt" style="top:110px"><h1 style="font-size:84px">4 trips your group<br>should take in 2027</h1></div>':'<div id="t1" class="txt" style="top:90px"><h1>Where&rsquo;s your group<br>going in 2027?</h1></div>'}
-<div id="t2" class="txt" style="top:120px"><h1>Plan them<br>together.</h1></div>
+${B?'<div id="t2" class="txt" style="top:120px"><h1>Plan your group<br>trip with Luar.</h1></div>':'<div id="t2" class="txt" style="top:120px"><h1>Plan them<br>together.</h1></div>'}
 <div id="map" class="map"><svg class="mapsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${land}" fill="#E8DFD1"/><path d="${borders}" fill="none" stroke="#FAF8F4" stroke-width="2.5"/></svg>
 <svg class="routes" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${routes}</svg>
 ${F.map(dot).join('')}${T.map(pin).join('')}</div>
@@ -78,7 +78,7 @@ function rise(el,t,t0,d=0.35,dy=50,fade=1){const k=out(pr(t,t0,t0+d));el.style.o
 const NR=${N-1};
 // cue times (s), from cues.json at 1.1x: the four trips, "Plan them together", "Launching early 2027", end of picture
 const B=${B};
-const O=B?[2.82,3.84,4.87,6.0]:[2.27,3.42,4.51,5.79],C=B?{plan:7.41,launch:8.38,end:10.2}:{plan:7.27,launch:8.58,end:10.25};
+const O=B?[2.75,3.78,4.83,5.98]:[2.27,3.42,4.51,5.79],C=B?{plan:7.35,launch:8.9,end:10.58}:{plan:7.27,launch:8.58,end:10.25};
 window.setT=function(t){
   // B: hook screen (readable at frame 0), the numbers bounce, then a circle wipe opens onto the map
   if(B){const h=$('hook'),w=out(pr(t,O[0]-0.35,O[0]+0.05));h.style.display=w>=1?'none':'block';

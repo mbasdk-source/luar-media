@@ -1,7 +1,7 @@
-// node render.js [b] [stills]  -> frames in f/ (A: 0..10.25 s, B: 0..10.2 s at 30 fps), or a few stills in stills/
+// node render.js [b] [stills]  -> frames in f/ (A: 0..10.25 s, B: 0..10.58 s at 30 fps), or a few stills in stills/
 // A renders film.html, B renders film_b.html (frames go to f_b/ and stills_b/).
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-const B=process.argv.includes('b'),st=process.argv.includes('stills'),END=B?10.2:10.25;
+const B=process.argv.includes('b'),st=process.argv.includes('stills'),END=B?10.58:10.25;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
 await p.goto('file://'+path.join(__dirname,B?'film_b.html':'film.html'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(800);
 console.log(await p.evaluate(()=>[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family).join(',')));
