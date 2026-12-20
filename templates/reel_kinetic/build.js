@@ -18,7 +18,7 @@ html,body{margin:0;width:1080px;height:1920px;background:#FAF8F4;overflow:hidden
 .mark{position:absolute;z-index:40;left:70px;top:190px;display:flex;align-items:center;gap:14px}.mark .tl{width:58px;height:58px;border-radius:13px;overflow:hidden}.mark span{font:500 46px/1 Outfit}
 .big{position:absolute;left:80px;right:80px;z-index:10;font:800 132px/1.03 Outfit;letter-spacing:-0.03em}
 .w{display:inline-block;transform-origin:50% 70%;margin:0 0.04em}
-#s1{top:640px}#s2{top:1020px;font-size:138px}
+#s1{top:640px;font-size:${CF.hookSize||132}px}#s2{top:${CF.answerTop||1020}px;font-size:${CF.answerSize||138}px}
 .hl{background:#F9DCCB;border-radius:26px;padding:0 18px;margin:0 -6px}.hl2{background:#D6E8F2;border-radius:26px;padding:0 18px;margin:0 -6px}
 .bub{position:absolute;z-index:5;font:600 44px/1 "Instrument Sans","Noto Color Emoji";padding:26px 34px;border-radius:40px;box-shadow:0 10px 28px rgba(63,57,49,.12);white-space:nowrap;opacity:0}
 .stamp{position:absolute;z-index:30;font:800 92px/1 Outfit;letter-spacing:.04em;padding:18px 36px;border:10px solid;border-radius:26px;opacity:0;white-space:nowrap}
@@ -36,10 +36,10 @@ html,body{margin:0;width:1080px;height:1920px;background:#FAF8F4;overflow:hidden
 <div class="mark" id="mk"><div class="tl">${TILE}</div><span>luar</span></div>
 ${BUB.map(([t,_,x,y,r,c],i)=>`<div class="bub" id="b${i}" style="left:${x}px;top:${y}px;background:${c}">${t}</div>`).join('')}
 <div id="s1" class="big">${W1.map(([w],i)=>`<span class="w${w===CF.hookHighlight?' hl':''}" id="a${i}">${w}</span>`).join(' ')}</div>
-<div id="st1" class="stamp">${CF.stamp1.text}</div>
+<div id="st1" class="stamp"${CF.stamp1.text?'':' hidden'} style="${CF.stamp1.left!=null?'left:'+CF.stamp1.left+'px;':''}${CF.stamp1.top!=null?'top:'+CF.stamp1.top+'px':''}">${CF.stamp1.text}</div>
 ${PC.map(([n,e,c,r,x,y],i)=>`<div class="pc" id="p${i}" style="left:${x}px;top:${y}px;background:${c}"><div class="e">${e}</div><div class="n">${n}</div></div>`).join('')}
 <div id="s2" class="big" style="display:none">${W2.map(([w],i)=>`<span class="w${w===CF.answerHighlight?' hl2':''}" id="c${i}">${w}</span>`).join(' ')}</div>
-<div id="st2" class="stamp">${CF.stamp2.text}</div>
+<div id="st2" class="stamp"${CF.stamp2.text?'':' hidden'} style="${CF.stamp2.left!=null?'left:'+CF.stamp2.left+'px;':''}${CF.stamp2.top!=null?'top:'+CF.stamp2.top+'px':''}">${CF.stamp2.text}</div>
 </div>
 <div id="logo"><div class="tl">${TILE}</div><div class="wm">luar</div><div class="s">${CF.logoLine}<br><b>${CF.logoCta}</b> &middot; luarapp.app</div></div>
 <div id="fl"></div>
@@ -53,14 +53,14 @@ function stampT(el,t,t0,rot){const k=pr(t,t0,t0+0.16);el.style.opacity=k>0?1:0;c
 window.setT=function(t){
  const p1=t<CUT,p2=t>=CUT&&t<LOGO;
  // shake after stamps
- let sh=0;[[${CF.stamp1.at},14],[${CF.stamp2.at},14]].forEach(([s,a])=>{const u=t-s-0.16;if(u>0&&u<0.35)sh+=a*Math.exp(-u*12)*Math.sin(u*70)});
+ let sh=0;[${[CF.stamp1,CF.stamp2].filter(x=>x.text).map(x=>'['+x.at+',14]').join(',')}].forEach(([s,a])=>{const u=t-s-0.16;if(u>0&&u<0.35)sh+=a*Math.exp(-u*12)*Math.sin(u*70)});
  $('stage').style.transform='translate('+sh+'px,'+(sh*0.6)+'px)';
  // part 1
  $('s1').style.display=p1?'block':'none';
  W1.forEach(([w,s],i)=>{const e=$('a'+i);e.style.transform='scale('+pulse(t,s)+')';e.style.opacity=t<0.001?1:(t>=s?1:0.32)});
  if(t<0.001)W1.forEach((_,i)=>{$('a'+i).style.opacity=1});
  BUB.forEach(([s,r],i)=>{const e=$('b'+i);const k=back(pr(t,s,s+0.28));e.style.display=p1?'block':'none';e.style.opacity=cl(k*3)*(t<0.001?0:1);e.style.transform='rotate('+r+'deg) scale('+(0.3+0.7*k)+')'});
- stampT($('st1'),t,${CF.stamp1.at},-8);$('st1').style.display=p1?'block':'none';
+ stampT($('st1'),t,${CF.stamp1.at},-8);$('st1').style.display=p1&&$('st1').textContent?'block':'none';
  // whip transition
  const wp=pr(t,CUT-0.12,CUT+0.12);$('fl').style.opacity=(t>CUT-0.08&&t<CUT+0.14)?(1-Math.abs(t-CUT)/0.14)*0.9:0;
  if(p1&&t>CUT-0.12){$('s1').style.transform='translateY('+(-600*out(pr(t,CUT-0.12,CUT)))+'px)';$('s1').style.filter='blur('+(20*pr(t,CUT-0.12,CUT))+'px)'}else{$('s1').style.transform='none';$('s1').style.filter='none'}
@@ -68,7 +68,7 @@ window.setT=function(t){
  $('s2').style.display=p2?'block':'none';
  W2.forEach(([w,s],i)=>{const e=$('c'+i);const k=back(pr(t,s-0.04,s+0.2));e.style.opacity=cl(k*4);e.style.transform='translateY('+(60*(1-Math.min(1,k)))+'px) scale('+(w===${JSON.stringify(CF.answerHighlight)}?pulse(t,s)*(0.6+0.4*k):(0.6+0.4*k))+')'});
  PC.forEach((r,i)=>{const e=$('p'+i);const s=PCT[i];const k=back(pr(t,s,s+0.22));e.style.display=p2?'flex':'none';e.style.opacity=cl(k*3);e.style.transform='translateY('+(-500*(1-Math.min(1,k)))+'px) rotate('+(r+(1-Math.min(1,k))*25)+'deg) scale('+(1.3-0.3*Math.min(1,k))+')'});
- stampT($('st2'),t,${CF.stamp2.at},-6);$('st2').style.display=p2?'block':'none';
+ stampT($('st2'),t,${CF.stamp2.at},-6);$('st2').style.display=p2&&$('st2').textContent?'block':'none';
  $('mk').style.display=(p1||p2)?'flex':'none';
  // logo beat
  const lg=$('logo');lg.style.display=t>=LOGO?'block':'none';

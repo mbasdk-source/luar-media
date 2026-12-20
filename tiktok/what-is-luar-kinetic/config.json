@@ -1,0 +1,174 @@
+{
+ "end": 8.9,
+ "cut": 2.42,
+ "logo": 6.6,
+ "hook": [
+  [
+   "Friends",
+   0
+  ],
+  [
+   "in",
+   0.6
+  ],
+  [
+   "3",
+   0.8
+  ],
+  [
+   "different",
+   1.12
+  ],
+  [
+   "cities?",
+   1.52
+  ]
+ ],
+ "hookHighlight": "cities?",
+ "hookSize": 150,
+ "answer": [
+  [
+   "Luar",
+   2.48
+  ],
+  [
+   "finds",
+   3.0
+  ],
+  [
+   "a",
+   3.17
+  ],
+  [
+   "weekend",
+   3.28
+  ],
+  [
+   "you’re",
+   3.64
+  ],
+  [
+   "all",
+   3.92
+  ],
+  [
+   "free,",
+   4.08
+  ],
+  [
+   "and",
+   4.6
+  ],
+  [
+   "a",
+   4.72
+  ],
+  [
+   "place",
+   4.8
+  ],
+  [
+   "you",
+   5.08
+  ],
+  [
+   "can",
+   5.2
+  ],
+  [
+   "all",
+   5.36
+  ],
+  [
+   "reach.",
+   5.6
+  ]
+ ],
+ "answerHighlight": "weekend",
+ "answerSize": 100,
+ "answerTop": 960,
+ "stickers": [
+  [
+   "London 🇬🇧",
+   0.15,
+   70,
+   330,
+   -5,
+   "#D6E8F2"
+  ],
+  [
+   "Berlin 🇩🇪",
+   0.5,
+   640,
+   430,
+   4,
+   "#F9DCCB"
+  ],
+  [
+   "Madrid 🇪🇸",
+   0.85,
+   120,
+   1280,
+   -3,
+   "#F6E7B8"
+  ],
+  [
+   "so far apart 🥲",
+   1.5,
+   560,
+   1330,
+   3,
+   "#fff"
+  ]
+ ],
+ "stamp1": {
+  "text": "",
+  "at": 0
+ },
+ "cards": [
+  [
+   "Lisbon",
+   "🇵🇹",
+   "#F9DCCB",
+   -8,
+   120,
+   420
+  ],
+  [
+   "Rome",
+   "🍕",
+   "#F6E7B8",
+   6,
+   560,
+   380
+  ],
+  [
+   "Prague",
+   "🏰",
+   "#D6E8F2",
+   -3,
+   330,
+   300
+  ],
+  [
+   "Barcelona",
+   "☀️",
+   "#E2EBD9",
+   -5,
+   300,
+   560
+  ]
+ ],
+ "cardTimes": [
+  3.28,
+  4.08,
+  4.8,
+  5.36
+ ],
+ "stamp2": {
+  "text": "SORTED ✓",
+  "at": 5.75
+ },
+ "logoLine": "Group trips, planned together.",
+ "logoCta": "Launching early 2027"
+}

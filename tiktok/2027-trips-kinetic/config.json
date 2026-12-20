@@ -1,0 +1,170 @@
+{
+ "end": 9.2,
+ "cut": 2.94,
+ "logo": 6.9,
+ "hook": [
+  [
+   "Which",
+   0
+  ],
+  [
+   "trip",
+   0.32
+  ],
+  [
+   "is",
+   0.56
+  ],
+  [
+   "your",
+   0.72
+  ],
+  [
+   "group",
+   0.92
+  ],
+  [
+   "taking",
+   1.12
+  ],
+  [
+   "in",
+   1.52
+  ],
+  [
+   "2027?",
+   1.72
+  ]
+ ],
+ "hookHighlight": "2027?",
+ "hookSize": 130,
+ "answer": [
+  [
+   "Tokyo,",
+   3.0
+  ],
+  [
+   "Lisbon,",
+   3.64
+  ],
+  [
+   "New",
+   4.4
+  ],
+  [
+   "York?",
+   4.64
+  ],
+  [
+   "Plan",
+   5.32
+  ],
+  [
+   "it",
+   5.52
+  ],
+  [
+   "with",
+   5.68
+  ],
+  [
+   "Luar.",
+   5.8
+  ]
+ ],
+ "answerHighlight": "Luar.",
+ "answerSize": 132,
+ "stickers": [
+  [
+   "birthday weekend? 🎂",
+   0.2,
+   70,
+   330,
+   -5,
+   "#F9DCCB"
+  ],
+  [
+   "marathon trip 🏃",
+   0.7,
+   600,
+   440,
+   4,
+   "#D6E8F2"
+  ],
+  [
+   "bachelor party 🥂",
+   1.2,
+   90,
+   1330,
+   -3,
+   "#F6E7B8"
+  ],
+  [
+   "reunion 🫶",
+   1.7,
+   640,
+   1360,
+   5,
+   "#fff"
+  ]
+ ],
+ "stamp1": {
+  "text": "",
+  "at": 0
+ },
+ "cards": [
+  [
+   "Tokyo",
+   "🌸",
+   "#D6E8F2",
+   6,
+   560,
+   380
+  ],
+  [
+   "Lisbon",
+   "🇵🇹",
+   "#F9DCCB",
+   -8,
+   120,
+   420
+  ],
+  [
+   "New York",
+   "🗽",
+   "#E2EBD9",
+   9,
+   330,
+   300
+  ],
+  [
+   "Marrakech",
+   "🐪",
+   "#F6E7B8",
+   -6,
+   600,
+   600
+  ],
+  [
+   "Reykjavik",
+   "🌋",
+   "#F9DCCB",
+   4,
+   120,
+   640
+  ]
+ ],
+ "cardTimes": [
+  3.0,
+  3.64,
+  4.4,
+  4.9,
+  5.15
+ ],
+ "stamp2": {
+  "text": "BOOKED ✓",
+  "at": 6.05
+ },
+ "logoLine": "Group trips, planned together.",
+ "logoCta": "Launching early 2027"
+}
