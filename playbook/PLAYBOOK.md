@@ -164,6 +164,43 @@ brought 36 site clicks at EUR 0.11 each, and the explainer Stories earned all ou
 - Launch wording: "Launching early 2027" (Max's words). No dated promises beyond that.
 - First Reel in this direction: posts/2026-12-27-2027-trips (template templates/reel_2027_trips/).
 
+## 20 Dec 2026 rules (Max): these win over anything older above (added 21 Dec 2026)
+
+- **House style (20 Dec 2026):** every new Reel and TikTok is built from `templates/reel_kinetic/` and
+  follows its STYLE.md: 8-10 s (never over 15 s), the whole one-line hook big on frame 0, words punch
+  with the AI voice, 1-2 playful props, a fast turn to the answer line, a ~2 s logo beat
+  ("Launching early 2027 · luarapp.app") instead of the 6.2 s end card, hard cut back to frame 0, upbeat
+  bed, cream and pastels, no dark screens, no AI-generated people. This replaces the frame-0 Europe-map
+  rule, the 6.2 s end card and "under 15 s" as the target length.
+- **Audience split (20 Dec 2026):** feed Reels are for new people (trial Reels where allowed, else off
+  the grid on the Reels tab; judged on non-follower reach, sends, follows). Followers get a weekly
+  "Story (you post): Building Luar" from real merged product work (judged on replies, profile taps,
+  sign-ups). Parked posts are Max's: never plan around, move or change them.
+- **Variety and destinations (20 Dec 2026):** no Europe-map-only content; never two map videos in a
+  row. Mix home cities and destinations from around the world with European ones, real places and
+  checked routes only. Vary props and places between videos.
+- **Paid ads paused (20 Dec 2026):** no paid spend of any kind until Max says so. The "Paid, small"
+  growth lever and the January Story ads are on hold. The review diagnoses why site visitors don't
+  sign up instead.
+- **TikTok (20 Dec 2026):** @luarapp, organic only, about 3 posts a week at 19:00 Madrid, house style,
+  posted by Max by hand with TikTok's AI-generated content toggle on (Windsor's TikTok posting is
+  refused). Keep-or-change call on Mon 4 Jan 2027: keep if any video passes ~1,000 views, 10+ follows
+  or any TikTok sign-up; under ~300 views each means change the format, not quit.
+
+### Lessons, week of 14-20 Dec 2026 (weekly review 21 Dec)
+
+- The tightest explainer held best: "What is Luar" (17 Dec) had 58% early skips, 7.3 s average watch
+  and 6 sends from 122 reached (4.9%), against 65% and 86% skips for the 11 and 13 Dec Reels. Clear
+  promise + ticks beats a joke stat or scenery.
+- Paid traffic reached the site but nobody signed up: about 245 landing page views from the two ads
+  (13-21 Dec) and 0 sign-ups since 11 Dec. The leak is the page, not the ad: in Instagram's browser
+  the splash and a large cookie card cover the headline and push the email box down. Fix the page
+  before any new spend.
+- The waitlist stores only `document.referrer`, not the landing URL, so utm_source / utm_campaign
+  never reach the database. Per-campaign sign-ups can't be counted until the form saves them.
+- First TikTok ("the trip they never took", 8.6 s): 102 views, 2.1 s average watch, 3% watched to the
+  end, 0 follows. Viewers leave inside 2 s: the first word on screen must already be the payoff.
+
 ## How Instagram distributes content (sources dated 2025-2026)
 
 1. **Reach comes from non-followers.** Reels and Explore are recommendation surfaces. At our size,
