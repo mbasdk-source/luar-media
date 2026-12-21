@@ -16,3 +16,9 @@ Max approved the TikTok "The trip they never took" (tiktok/never-took-fun/) and 
 
 ## How to make one
 See README.md: write the two lines, generate the VO, copy the word timings into config.json (hook, answer, sticker/card/stamp times), `node build.js config.json && node render.js config.json && ./assemble.sh f vo.mp3 out.mp4 <end> "<stamp1> <stamp2>"`. Check stills (`node render.js stills config.json`) before the full render.
+
+## First second (21 Dec 2026, after video 1: 102 views, most left in 2 s)
+- Frame 0 is a punchline or a POV line, not a question that needs the video to make sense: "POV: your group finally booked the trip.", "Christmas dinner: 'We should do a trip next year.'"
+- Never open on a map, a logo or an empty screen. No AI-generated people, ever.
+- Keep the hook to 6-9 words, hookSize 115-140, whole line readable at frame 0.
+- Series "Where should friends meet?" (tiktok/meet-*-kinetic): PART n sticker, two friends' cities, a meeting city with direct flights from BOTH (check by web search before building), logo line "Comment two cities. Part n+1 is yours."
