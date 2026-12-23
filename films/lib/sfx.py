@@ -1,6 +1,6 @@
 # Synthesised sound effects per film -> <film>/sfx.wav (48 kHz mono). Usage: python3 lib/sfx.py <film>
 import sys,wave,numpy as np
-S=48000;r=np.random.default_rng(7);film=sys.argv[1];T={'departures':10.6,'countdown':11,'pause':10.24,'receipt':10,'boss':11.2}[film]
+S=48000;r=np.random.default_rng(7);film=sys.argv[1];T={'departures':12,'countdown':11.5,'pause':10.24,'receipt':11.2,'boss':12}[film]
 o=np.zeros(int((T+1)*S))
 def put(t,x,v=1):
     i=int(t*S);x=x[:max(0,len(o)-i)];o[i:i+len(x)]+=x*v
@@ -14,6 +14,9 @@ if film=='departures':
     for R in range(4):
         for i in range(9):
             for j in range(5+(R*3+i*2)%4): put(3.35+R*.42+i*.045+j*.075,clack(),.10)
+    for R in range(4):
+        for i in range(9):
+            for j in range(5+(R*3+i*2)%4): put(8.15+R*.12+i*.03+j*.075,clack(),.07)
     put(8.15,tone(1047,.9,4,(1,.3)),.14);put(8.3,tone(1568,1.1,3,(1,.2)),.12)
 if film=='countdown':
     for c in (1.42,2.45,4.15,5.5): put(c-.06,noise(.22,14,6),.10);put(c+.04,tone(90,.25,16),.45)
@@ -23,12 +26,12 @@ if film=='countdown':
 if film=='pause':
     for k in range(32): put(k*.32,noise(.05,90,3),.16);put(k*.32+.13,tone(1500 if k%4 else 2000,.06,60),.14)
 if film=='receipt':
-    A=[.75,1.5,2.25,3.0,3.7,4.3,5.35,5.8,6.2,6.55,6.9,7.15,7.4,7.6]
+    A=[.75,1.5,2.25,3.0,3.7,4.3,5.35,5.8,6.2,6.55,6.9,7.15,7.4,7.6,7.85,8.1]
     for i,a in enumerate(A):
         d=.42 if i<5 else .3
         for j in range(int(d/.022)): put(a+j*.022,noise(.018,120,3)+tone(420,.018,90),.10)
     put(4.75,tone(196,.6,6,(1,.5,.3)),.3);put(4.95,tone(147,.9,4,(1,.5,.3)),.3)
-    for i,f in enumerate((1568,2093)): put(8.0+i*.12,tone(f,.8,5,(1,.3)),.14)
+    for i,f in enumerate((1568,2093)): put(8.5+i*.12,tone(f,.8,5,(1,.3)),.14)
 if film=='boss':
     for s in (1.15,1.85,2.55,3.25,3.95): put(s,sweep(500,140,.18,1),.10);put(s+.6,sweep(260,720,.16,1),.08)
     put(4.55,sweep(260,760,.18,1),.10);put(4.75,tone(180,.1,30),.3)
