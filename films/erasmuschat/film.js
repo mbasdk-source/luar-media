@@ -82,5 +82,5 @@ window.FILM={T:13,fonts:['800 90px Outfit','700 90px Outfit','600 90px Outfit','
  confetti(c,t,9.3);
  // end card
  const ea=back(prog(t,10.35,.45));if(t>=10.35){const sc=c.createLinearGradient(0,0,0,820);sc.addColorStop(0,'rgba(10,12,30,'+(.85*prog(t,10.2,.4))+')');sc.addColorStop(1,'rgba(10,12,30,0)');c.fillStyle=sc;c.fillRect(0,0,W,820);c.save();c.translate(540,250);c.scale(lerp(.8,1,ea),lerp(.8,1,ea));c.globalAlpha=Math.min(1,prog(t,10.35,.2));c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=18;txt(c,'Send this to your',0,0,'800 92px Outfit','#FFF8EC','center','-2px');txt(c,'Erasmus group 🫶',0,104,'800 92px Outfit','#FFD98A','center','-2px');c.shadowBlur=0;c.restore();
-  const ma=prog(t,10.9,.3);c.globalAlpha=ma;rr(c,250,440,580,92,46,'rgba(250,248,244,.95)');mark(c,290,460,52,'#2E2A25');txt(c,'Launching early 2027',785,500,'600 26px "Instrument Sans"','#2E2A25','right');c.globalAlpha=1}
+  const ma=prog(t,10.9,.3);c.globalAlpha=ma;rr(c,250,440,580,92,46,'rgba(250,248,244,.95)');mark(c,290,460,52,'#2E2A25');txt(c,'Follow @luarapp',785,500,'600 26px "Instrument Sans"','#2E2A25','right');c.globalAlpha=1}
 }};
