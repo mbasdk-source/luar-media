@@ -1,0 +1,14 @@
+<!doctype html><html><head><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;800&family=Instrument+Sans:wght@500&display=swap" rel="stylesheet">
+<style>body{margin:0;width:1080px;height:1920px;background:#FAF8F4;font-family:Outfit;color:#3F3931;position:relative;overflow:hidden}
+.tag{position:absolute;left:90px;top:300px;font:500 44px 'Instrument Sans';background:#E2EBD9;padding:14px 28px;border-radius:40px}
+.h{position:absolute;left:90px;top:420px;width:900px;font-weight:800;font-size:120px;line-height:1.02}
+.hl{background:#F9DCCB;padding:0 14px;border-radius:14px}
+.blob{position:absolute;border-radius:50%}
+.mark{position:absolute;left:90px;top:150px;font-weight:800;font-size:56px}
+</style></head><body>
+<div class="blob" style="width:700px;height:700px;background:#D6E8F2;right:-260px;bottom:-200px"></div>
+<div class="blob" style="width:360px;height:360px;background:#F6E7B8;left:-120px;bottom:360px"></div>
+
+<div class="tag" id="tag"></div><div class="h" id="h"></div>
+<script>const p=new URLSearchParams(location.search);document.getElementById('tag').textContent=p.get('tag');document.getElementById('h').innerHTML=p.get('h');</script>
+</body></html>

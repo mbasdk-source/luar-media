@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Luar Reel "Your group chat's 2026 in review" (10 Dec 2026). Pure function of time: setT(t) paints second t.
+     Cues are set against the voice-over word timings in cues.json. The brand end card (templates/endcard) follows at 15.3 s. -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Outfit:wght@500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;background:#FAF8F4;overflow:hidden;color:#3F3931}
+.abs{position:absolute}
+.h{font:600 104px/1.06 Outfit;letter-spacing:-0.03em}
+.sub{font:500 52px/1.25 "Instrument Sans";color:#6F6860}
+.eyebrow{font:700 30px/1 "Instrument Sans";letter-spacing:0.12em;text-transform:uppercase;color:#6F6860}
+.av{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 60px/1 Outfit;color:#3F3931}
+.card{left:90px;width:900px;background:#fff;border-radius:48px;box-shadow:0 8px 30px rgba(0,0,0,.08),0 0 1px rgba(0,0,0,.1)}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:40px 56px;border-top:2px solid #E7E4DE}
+.row .l{font:500 50px/1.2 "Instrument Sans"}
+.row .n{font:500 92px/1 "Geist Mono"}
+.zero{background:#F9DCCB;border-radius:24px;padding:6px 26px}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<!-- S1 hook -->
+<div id="s1" class="abs" style="inset:0">
+  <div id="hook" class="abs h" style="left:90px;top:300px;width:900px;font-size:132px">Friends in 4 different cities?</div>
+  <div id="avs"></div>
+  <div id="sub1" class="abs sub" style="left:90px;top:1500px;width:900px;font:600 76px/1.12 Outfit;letter-spacing:-0.02em;color:#3F3931">Your group chat's<br>2026 in review</div>
+</div>
+<!-- S2 ledger -->
+<div id="s2" class="abs" style="inset:0">
+  <div class="abs eyebrow" style="left:90px;top:300px">The group chat · 2026</div>
+  <div class="abs h" style="left:90px;top:360px;width:900px;font-size:96px">Year in review</div>
+  <div id="card" class="abs card" style="top:620px;padding-bottom:16px">
+    <div style="padding:44px 56px 32px;display:flex;gap:-20px" id="mini"></div>
+    <div class="row" id="r1"><span class="l">Weekends proposed</span><span class="n" id="n1">14</span></div>
+    <div class="row" id="r2"><span class="l">Polls started</span><span class="n" id="n2">6</span></div>
+    <div class="row" id="r3"><span class="l">Trips taken</span><span class="n"><span class="zero" id="n3">0</span></span></div>
+  </div>
+  <div id="send" class="abs sub" style="left:90px;top:1500px;width:900px;font-size:46px">Send this to the chat it's about.</div>
+</div>
+<!-- S3 2027 -->
+<div id="s3" class="abs" style="inset:0">
+  <div id="y27" class="abs h" style="left:90px;top:300px;font-size:200px">2027</div>
+  <div id="l1" class="abs h" style="left:90px;top:560px;width:900px;font-size:80px">Add your cities and free dates.</div>
+  <svg id="map" width="1080" height="1920"></svg>
+  <div id="l2" class="abs h" style="left:90px;top:1440px;width:900px;font-size:80px">Luar finds the place you can all reach.</div>
+</div>
+<script>
+const SKY='#D6E8F2',PEACH='#F9DCCB',INK='#3F3931',MUTED='#6F6860';
+const people=[['A',SKY,250,820],['M',PEACH,800,760],['J',SKY,300,1260],['S',PEACH,780,1220]];
+const avs=document.getElementById('avs');
+people.forEach(([i,c,x,y],k)=>{const d=document.createElement('div');d.className='av abs';d.style.background=c;d.style.left=(x-75)+'px';d.style.top=(y-75)+'px';d.textContent=i;d.id='a'+k;avs.appendChild(d)});
+const mini=document.getElementById('mini');
+people.forEach(([i,c],k)=>{const d=document.createElement('div');d.className='av';d.style.cssText=`background:${c};width:84px;height:84px;font-size:36px;margin-right:-14px;border:4px solid #fff`;d.textContent=i;mini.appendChild(d)});
+// S3 map: four homes, dotted lines meet at one place (no destination named)
+const P=[[200,860],[880,900],[230,1300],[860,1330]],T=[540,1090];
+const svg=document.getElementById('map');
+svg.innerHTML=P.map((p,k)=>`<line id="ln${k}" x1="${p[0]}" y1="${p[1]}" x2="${p[0]}" y2="${p[1]}" stroke="${MUTED}" stroke-width="7" stroke-dasharray="2 22" stroke-linecap="round"/>`).join('')+
+ P.map((p,k)=>`<circle id="hc${k}" cx="${p[0]}" cy="${p[1]}" r="44" fill="${k%2?PEACH:SKY}"/><text id="ht${k}" x="${p[0]}" y="${p[1]+17}" text-anchor="middle" font-family="Outfit" font-weight="600" font-size="46" fill="${INK}">${people[k][0]}</text>`).join('')+
+ `<circle id="dest" cx="${T[0]}" cy="${T[1]}" r="0" fill="${INK}"/><circle id="ring" cx="${T[0]}" cy="${T[1]}" r="0" fill="none" stroke="${INK}" stroke-width="5"/>`;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), pr=(t,a,b)=>cl((t-a)/(b-a));
+const out=k=>1-Math.pow(1-k,3), pop=k=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2)};
+const $=id=>document.getElementById(id);
+function rise(el,t,t0,d=0.35,dy=60){const k=out(pr(t,t0,t0+d));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dy}px)`}
+// cue times (s) from the voice-over words
+const C={sub:2.25,s2:4.6,r1:4.9,r2:6.85,r3:8.12,send:9.0,s3:9.42,l1:10.75,l2:12.68,end:15.3};
+window.setT=function(t){
+  // scene visibility with short crossfades
+  const s1=1-pr(t,C.s2-0.25,C.s2), s2=pr(t,C.s2-0.25,C.s2)*(1-pr(t,C.s3-0.25,C.s3)), s3=pr(t,C.s3-0.25,C.s3);
+  $('s1').style.opacity=s1;$('s2').style.opacity=s2;$('s3').style.opacity=s3;
+  // S1: hook readable on frame 0, avatars pop apart, subtitle at "Here's your group chat"
+  const hk=out(pr(t,-0.5,0.2));$('hook').style.opacity=hk;$('hook').style.transform=`translateY(${(1-hk)*40}px)`;
+  people.forEach((p,k)=>{const a=$('a'+k),q=pop(pr(t,0.15+k*0.22,0.55+k*0.22));a.style.transform=`scale(${Math.max(0,q)})`;
+    const drift=Math.sin(t*1.3+k)*6;a.style.marginTop=drift+'px'});
+  rise($('sub1'),t,C.sub);
+  // S2: ledger rows count in on each spoken number
+  rise($('card'),t,C.s2-0.1,0.4,80);
+  [['r1','n1',14,C.r1],['r2','n2',6,C.r2]].forEach(([r,n,v,t0])=>{rise($(r),t,t0,0.3,30);const k=pr(t,t0,t0+0.7);$(n).textContent=String(Math.round(v*out(k))).padStart(2,' ')});
+  rise($('r3'),t,C.r3,0.3,30);const z=pop(pr(t,C.r3+0.15,C.r3+0.55));$('n3').style.display='inline-block';$('n3').style.transform=`scale(${Math.max(0,z)}) rotate(${-4*z}deg)`;
+  rise($('send'),t,C.send,0.35,30);
+  // S3: 2027, homes, lines meet at one point
+  rise($('y27'),t,C.s3,0.4,60);rise($('l1'),t,C.l1-0.05,0.35,40);
+  P.forEach((p,k)=>{const q=pop(pr(t,C.l1+k*0.15,C.l1+0.4+k*0.15));['hc','ht'].forEach(id=>{const e=$(id+k);e.style.transformOrigin=`${p[0]}px ${p[1]}px`;e.style.transform=`scale(${Math.max(0,q)})`});
+    const g=out(pr(t,C.l2+k*0.08,C.l2+0.9+k*0.08)),ln=$('ln'+k);ln.setAttribute('x2',p[0]+(T[0]-p[0])*g);ln.setAttribute('y2',p[1]+(T[1]-p[1])*g);ln.style.opacity=g>0.02?1:0});
+  const d=pop(pr(t,C.l2+0.85,C.l2+1.25));$('dest').setAttribute('r',Math.max(0,26*d));
+  const rg=pr(t,C.l2+1.0,C.l2+2.2);$('ring').setAttribute('r',26+90*out(rg));$('ring').style.opacity=rg>0?1-rg:0;
+  rise($('l2'),t,C.l2-0.05,0.35,40);
+};
+setT(0);
+</script></body></html>
