@@ -18,11 +18,6 @@ if film=='departures':
         for i in range(9):
             for j in range(5+(R*3+i*2)%4): put(8.15+R*.12+i*.03+j*.075,clack(),.07)
     put(8.15,tone(1047,.9,4,(1,.3)),.14);put(8.3,tone(1568,1.1,3,(1,.2)),.12)
-if film=='countdown':
-    for c in (1.42,2.45,4.15,5.5): put(c-.06,noise(.22,14,6),.10);put(c+.04,tone(90,.25,16),.45)
-    for f in (2637,3136,3520): put(.36,tone(f,.7,7),.07)
-    for s in (0,.35,.6,1,1.35,1.75,2.2,2.5,2.95): put(7.5+s,noise(.9,5,24),.22);put(7.5+s,tone(60,.4,9),.35)
-    for s in np.arange(7.8,10.6,.05): put(s+r.random()*.04,noise(.02,220),.05)
 if film=='pause':
     for k in range(32): put(k*.32,noise(.05,90,3),.16);put(k*.32+.13,tone(1500 if k%4 else 2000,.06,60),.14)
 if film=='receipt':

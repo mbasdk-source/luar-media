@@ -1,5 +1,6 @@
 // New Year's Eve: a countdown where every number is part of the trip. Full-screen colour, one scene per number, then midnight.
-const CUT=[0,1.42,2.45,4.15,5.5,7.5],N=['5','4','3','2','1'],BG=['#2547D0','#E8452C','#FFC400','#0D3B4F','#FF7BAC'],INK=['#FFFFFF','#FFE9D0','#1B1B2B','#FFE9B8','#2A0F2E'];
+// Cuts sit on the bars of the 160 BPM track: the drop lands on "1" at 6.0 s and midnight on 7.5 s. No voice-over.
+const CUT=[0,1.5,3,4.5,6,7.5],N=['5','4','3','2','1'],BG=['#2547D0','#E8452C','#FFC400','#0D3B4F','#FF7BAC'],INK=['#FFFFFF','#FFE9D0','#1B1B2B','#FFE9B8','#2A0F2E'];
 const LB=[['friends.'],['cities.'],['places to','vote on.'],['nights away.'],['weekend you’re','all free.']];
 const glass=(c,x,y,a,sl,sk,p)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle=sl;c.fillRect(-62,210,124,1100);c.fillStyle='#fff';c.fillRect(-66,196,132,34);circ(c,0,160,66,sk);c.fillStyle='#FFFFFFcc';c.fillRect(-7,40,14,150);poly(c,[[-50,-190],[50,-190],[34,30],[-34,30]],'#FFFFFF55');poly(c,[[-46,-130],[46,-130],[34,30],[-34,30]],'#FFD34D');for(let i=0;i<7;i++)circ(c,(rnd(i)-.5)*56,20-((p*160+i*31)%150),5,'#FFF6CF');c.strokeStyle='#fff';c.lineWidth=6;c.beginPath();c.moveTo(-50,-190);c.lineTo(-34,30);c.lineTo(34,30);c.lineTo(50,-190);c.stroke();c.restore()};
 const S=[
