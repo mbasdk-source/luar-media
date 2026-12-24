@@ -20,9 +20,9 @@ Written 23 Dec 2026, when Max asked for it ("make sure you understand what good 
 | **Christmas departures board (film)** | 12 s | **4,953** | 4.8 s (40%) | 7% | 0 | 0 |
 
 What this tells us:
-1. **The drawn film look works.** Departures went past the first test audience (Phase 1) within hours. The kinetic text video and the long Reel died at around 100 to 300 views.
+1. **Correction, 24 Dec:** Max paid for TikTok Promote on departures (EUR 5.99 by 24 Dec, about 19,300 paid plays, 31 profile visits, 3 follows, 865 full plays). Almost all of its views were paid, so it did NOT prove organic reach. Its paid viewers watched 4.3 s on average. ALWAYS split paid from organic: read TikTok for Business (advertiser 7722620133482921991, report_integrated_get at advertiser level per day; Promote orders show no ad rows) and Meta spend (Windsor facebook) before judging a video. The kinetic text video and the long Reel got 100 to 300 organic views.
 2. **Completion is still far too low.** Only 7% reach the end, against a target of 70%. The film shows its point too late: viewers leave before the payoff.
-3. **Nobody follows and nobody opens the profile.** That means no reason to follow, and the profile gives nothing to binge.
+3. **Almost nobody follows** (3 follows from about 19k paid plays, about EUR 2 per follow). That means no reason to follow, and the profile gives nothing to binge.
 4. Shorter does not mean watched. The 8.6 s video held 2.2 s. The picture in the first second matters more than the length.
 
 ## 3. What a good Luar TikTok is (checklist for every build)
