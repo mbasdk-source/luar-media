@@ -15,7 +15,7 @@ const FW=[[540,560,0,'#FFD34D',1.25],[230,860,.35,'#FF5A8A',.9],[860,820,.6,'#5C
 window.FILM={T:11.5,fonts:['900 90px Outfit','800 90px Outfit','700 90px Outfit','500 90px Outfit','600 40px "Instrument Sans"'],draw(c,t){
  let i=0;while(i<4&&t>=CUT[i+1])i++;
  if(t<CUT[5]){const p=i?out(prog(t,CUT[i],.2)):1;if(p<1){c.save();c.translate(0,-H*p);num(c,i-1,t);c.restore()}c.save();c.translate(0,H*(1-p));num(c,i,t);c.restore();
-  if(t<CUT[1]){rr(c,70,176,560,76,38,'#FFFFFF');txt(c,'COUNTDOWN TO 2027',350,230,'800 46px Outfit','#2547D0','center')}else mark(c,70,176,60,INK[i])}
+  if(t<CUT[1]){rr(c,70,176,560,76,38,'#FFFFFF');txt(c,'COUNTDOWN TO 2027',350,230,'800 46px Outfit','#2547D0','center');if(HANDLE=='@luarapp')mark(c,672,184,60,INK[i],HANDLE)}else mark(c,70,176,60,INK[i],HANDLE)}
  else{const q=t-CUT[5];c.fillStyle='#0A0B24';c.fillRect(0,0,W,H);
   FW.forEach(([x,y,s,k,z],n)=>{const p=prog(q,s,1.5);if(p<=.05||p>=1)return;const e=out(p);for(let r=0;r<3;r++)for(let a=0;a<26;a++){const A=a/26*TAU+r*.12,R=(150+r*110)*z*e;c.globalAlpha=Math.pow(1-p,.7);c.strokeStyle=r==1?'#fff':k;c.lineWidth=(9*(1-p)+2)*Math.min(1,e*2.2);c.lineCap='round';c.beginPath();c.moveTo(x+Math.cos(A)*R*.82,y+Math.sin(A)*R*.82+p*p*90);c.lineTo(x+Math.cos(A)*R,y+Math.sin(A)*R+p*p*110);c.stroke()}});c.globalAlpha=1;
   for(let n=0;n<7;n++){c.fillStyle='#15173D';c.fillRect(n*160-10,1640-rnd(n+3)*170,150,500);win(c,n*160-10,1650-rnd(n+3)*170,150,400,'#FFD66B',n*77)}

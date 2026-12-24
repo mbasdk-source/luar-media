@@ -8,7 +8,7 @@ const Yp=[];let acc=60;L.forEach(l=>{Yp.push(acc);acc+=HT[l[0]]});const END=acc+
 window.FILM={T:11.2,fonts:['700 40px "Space Mono"','400 40px "Space Mono"','500 60px Outfit','800 60px Outfit'],draw(c,t){
  c.fillStyle='#86C9F2';c.fillRect(0,0,W,H);c.fillStyle='#5FB0E4';for(let y=0;y<12;y++)for(let x=0;x<7;x++)if((x+y)%2)c.fillRect(x*160,y*160,160,160);
  txt(c,'The receipt for',84,330,'800 112px Outfit','#0F2E4A','left','-3px');txt(c,'the trip you',84,456,'800 112px Outfit','#0F2E4A','left','-3px');txt(c,'never took.',84,582,'800 112px Outfit','#D8402A','left','-3px');
- mark(c,84,170,64,'#0F2E4A');
+ mark(c,84,146,64,'#0F2E4A',HANDLE);
  // printed length
  let len=Yp[4],mv=false;for(let i=4;i<L.length;i++){const p=prog(t,AT[i],i<9?.42:.3);if(p>0&&p<1)mv=true;len=lerp(len,i+1<L.length?Yp[i+1]:END,Math.floor(p*6)/6)}
  const slot=1500,jit=mv?Math.sin(t*170)*3:0,X=90,PW=900;

@@ -14,3 +14,8 @@ Build one from this folder: `./lib/build.sh <film> tt` or `ig` (the follow line 
 The `departures` files were lowered by 2.4 dB after the mix, to about -14 LUFS.
 Shared code is in `lib/` (canvas helpers, city posters, sound effects). Music and voices come from ElevenLabs. Label posts as AI-generated.
 Every film ends on what Luar does ("finds the weekend you're all free") plus a follow line (Max, 23 Dec).
+
+## The account name from the first second
+
+People watch about 3.6 s, so a follow line at 8 s is missed. `mark(..., HANDLE)` in a film shows @luarapp from frame 0.
+The older cream films get it with `./lib/handle.sh in.mp4 out.mp4 <logo-beat-start> <end-line-start>`; results are in `handle/`.

@@ -29,7 +29,8 @@ window.FILM={T:12,fonts:['400 32px "Press Start 2P"'],draw(c,t){
  c.imageSmoothingEnabled=false;c.drawImage(P,0,0,W,H);
  for(let y=0;y<H;y+=8){c.fillStyle='rgba(0,0,0,.10)';c.fillRect(0,y,W,3)}
  // type
- if(t<KO){T8(c,'FINAL BOSS:',135,62,16,'#FFD23F');T8(c,'PICKING A DATE',135,86,16,'#FFFFFF');R;c.fillStyle='#000';c.fillRect(35*4,98*4,200*4,12*4);const hp=t<5.35?1-.0*t:1-prog(t,5.35,KO-5.35);c.fillStyle=hp>.4?'#FF3B30':'#FFD23F';c.fillRect(37*4,100*4,Math.floor(196*hp/4)*16,8*4)}
+ if(t<KO){T8(c,'FINAL BOSS:',135,66,16,'#FFD23F');T8(c,'PICKING A DATE',135,88,16,'#FFFFFF');R;c.fillStyle='#000';c.fillRect(35*4,98*4,200*4,12*4);const hp=t<5.35?1-.0*t:1-prog(t,5.35,KO-5.35);c.fillStyle=hp>.4?'#FF3B30':'#FFD23F';c.fillRect(37*4,100*4,Math.floor(196*hp/4)*16,8*4)}
+ if(t<9.3){tile(c,330,124,56);T8(c,HANDLE.toUpperCase(),101,43,11,'#fff','left')}
  HERO.forEach((h,i)=>T8(c,h[0],hx(i)+9,432,12,'#fff'));
  SHOT.forEach(([w,s],i)=>{const p=prog(t,s,.85);if(p>0&&p<1)T8(c,w,Math.round(lerp(135,40+((i*2+1)%4)*62,p)),Math.round(lerp(215,345,p)),12,'#fff')});
  if(t>4.95&&t<KO){c.fillStyle='#000';c.fillRect(0,284*4,W,28*4);T8(c,'LUAR POWER-UP!',135,306,16,'#8CF5FF')}
