@@ -1,0 +1,45 @@
+{
+ "note": "Voice-over word timings at 1x (ElevenLabs eleven_v4, voice Maeve - Soft Irish female, kOvUpYLYS0rKGldsKcD1, generation Slb2EjcaXV7VT4Tj9PJY, 19 Dec 2026, 94 credits). vo.mp3 is this take at atempo 1.1, so divide by 1.1 for the film cues.",
+ "lines": [
+  [
+   "Where's your group going in 2027?",
+   0.08,
+   2.453
+  ],
+  [
+   "The bachelor party.",
+   2.507,
+   3.72
+  ],
+  [
+   "The weekend away.",
+   3.76,
+   4.92
+  ],
+  [
+   "The marathon trip.",
+   4.96,
+   6.347
+  ],
+  [
+   "The Erasmus reunion.",
+   6.373,
+   7.92
+  ],
+  [
+   "Plan them together.",
+   8.0,
+   9.28
+  ],
+  [
+   "Launching early 2027.",
+   9.44,
+   11.24
+  ],
+  [
+   "Join the waitlist.",
+   11.28,
+   12.4
+  ]
+ ]
+}
