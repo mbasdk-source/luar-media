@@ -13,7 +13,7 @@ const S=[
  const z=prog(q,2.3,.45);if(z>0){c.strokeStyle='#E8452C';c.lineWidth=16;c.lineCap='round';c.beginPath();c.ellipse(230,-26,196,66,-.03,-2.4,-2.4+z*6.7);c.stroke()}c.restore()}];
 function num(c,i,t){const q=t-CUT[i];c.fillStyle=BG[i];c.fillRect(0,0,W,H);S[i](c,q,t);const s=1+.10*Math.exp(-q*9)*(i||q>0?1:0);const one=LB[i].length>1;c.save();c.translate(60,800);c.scale(s,s);txt(c,N[i],-20,-10,'900 680px Outfit',INK[i],'left','-20px');c.restore();const nx={5:430,4:470,3:440,2:430,1:270}[N[i]];LB[i].forEach((l,j)=>txt(c,l,one?nx+30:nx+40,one?600+j*128:770,`900 ${i==4?100:one?122:i==3?104:140}px Outfit`,INK[i],'left','-4px'))}
 const FW=[[540,560,0,'#FFD34D',1.25],[230,860,.35,'#FF5A8A',.9],[860,820,.6,'#5CE1E6',1],[330,420,1.0,'#8CFF9E',.9],[800,440,1.35,'#FF9A3D',1.05],[540,980,1.75,'#C79BFF',1.1],[200,600,2.2,'#FFD34D',1],[880,640,2.5,'#FF5A8A',1],[540,420,2.95,'#5CE1E6',1.2],[260,900,3.3,'#FF9A3D',1]];
-window.FILM={T:15,fonts:['900 90px Outfit','800 90px Outfit','700 90px Outfit','500 90px Outfit','600 40px "Instrument Sans"'],draw(c,t){
+window.FILM={T:14.8,fonts:['900 90px Outfit','800 90px Outfit','700 90px Outfit','500 90px Outfit','600 40px "Instrument Sans"'],draw(c,t){
  let i=0;while(i<4&&t>=CUT[i+1])i++;
  if(t<CUT[5]){const p=i?out(prog(t,CUT[i],.2)):1;if(p<1){c.save();c.translate(0,-H*p);num(c,i-1,t);c.restore()}c.save();c.translate(0,H*(1-p));num(c,i,t);c.restore();
   if(t<CUT[1]){rr(c,70,176,560,76,38,'#FFFFFF');txt(c,'YOUR 2027 GROUP TRIP',350,229,'800 42px Outfit','#2547D0','center');if(HANDLE=='@luarapp')mark(c,672,184,60,INK[i],HANDLE)}else mark(c,70,176,60,INK[i],HANDLE)}

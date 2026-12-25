@@ -1,7 +1,8 @@
 """python3 countdown/mix.py lara|drew out.wav  (run from films/)
 Voice-over phrases on the scene cuts, over the same track with bars repeated to fit 15 s, plus fireworks at midnight."""
 import subprocess,sys,wave,numpy as np
-S=48000;T=15;who,dst=sys.argv[1:3]
+S=48000;T=15  # the film is cut at 14.8 s, under the Reel limit
+who,dst=sys.argv[1:3]
 def load(f,ch):
     b=subprocess.run(['ffmpeg','-v','error','-i',f,'-ac',str(ch),'-ar',str(S),'-f','f32le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(b,'f4').reshape(-1,ch).astype('f8')
@@ -26,7 +27,7 @@ for a,b in [(0,3),(1.5,6),(6,9),(6,12)]:
 mu=mu[:T*S];t=np.arange(T*S)/S;g=np.where(t<7.48,db(4),db(-3))
 active=(np.convolve(abs(vo),np.ones(int(.25*S))/int(.25*S),'same')>.004).astype(float)
 k=int(.16*S);g=g*db(-9*np.convolve(active,np.ones(k)/k,'same'))
-g*=np.clip((T-t)/.7,0,1);mu*=g[:,None]
+g*=np.clip((14.8-t)/.6,0,1);mu*=g[:,None]
 fw=load('countdown/fireworks.mp3',2);out=mu+vo[:,None]
 for at,d in ((10.45,-9),(12.0,-15)):
     i=int(at*S);x=fw[:T*S-i];out[i:i+len(x)]+=x*db(d)
