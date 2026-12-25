@@ -60,6 +60,12 @@ When someone opens @luarapp after a good video, the page must say in two seconds
 - Read results per video: average watched as a share of length, watched to end, shares, profile views and follows. Aim for 50% average watched first, then 70%. Compare pillars, not single videos.
 - The 4 Jan check (trig_01QSAKDMbLgRryRpCUJxJ9em) keeps its rule (more than 1,000 views, 10 or more follows, or a sign-up: keep going TikTok-first). Add this test: if any video has 1,000 or more views but 0 profile views, fix the ending and the profile before making more videos of that kind.
 
+## 5a. Countries (added 25 Dec 2026)
+
+Full rules: `playbook/COUNTRIES.md` (branch `claude/project-thread-qmd8yq` until merged).
+- Our English videos are aimed at the **UK and Ireland**. Where a video names home cities, at least one friend lives there (London, Manchester, Edinburgh, Dublin...), and that city is on screen, in the caption and in one hashtag. The other friends and the destination still vary around the world. If a video names no home city, don't force one on screen: name a UK or Irish city in the caption.
+- **TikTok Promote always uses a Custom audience with the UK and Ireland picked, never Automatic.**
+
 ## 6. Don'ts
 
 #fyp or other generic tags (use 3 to 5 specific ones), bought followers, ad-style product demos, maps or logos on frame 0, the same look twice in a row, AI-made people, invented routes or prices, more than one call to action, and quitting after one flop.
