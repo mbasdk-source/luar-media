@@ -1,0 +1,156 @@
+{
+ "end": 8.7,
+ "cut": 3.3,
+ "logo": 6.4,
+ "hook": [
+  [
+   "POV:",
+   0
+  ],
+  [
+   "your",
+   1.12
+  ],
+  [
+   "group",
+   1.44
+  ],
+  [
+   "finally",
+   1.68
+  ],
+  [
+   "booked",
+   2.24
+  ],
+  [
+   "the",
+   2.48
+  ],
+  [
+   "trip.",
+   2.76
+  ]
+ ],
+ "hookHighlight": "booked",
+ "hookSize": 140,
+ "answer": [
+  [
+   "Luar",
+   3.36
+  ],
+  [
+   "found",
+   3.8
+  ],
+  [
+   "the",
+   3.96
+  ],
+  [
+   "weekend",
+   4.12
+  ],
+  [
+   "everyone",
+   4.56
+  ],
+  [
+   "was",
+   5.08
+  ],
+  [
+   "free.",
+   5.4
+  ]
+ ],
+ "answerHighlight": "weekend",
+ "answerSize": 120,
+ "stickers": [
+  [
+   "WAIT what 😳",
+   0.3,
+   70,
+   330,
+   -5,
+   "#fff"
+  ],
+  [
+   "who booked??",
+   0.7,
+   600,
+   440,
+   4,
+   "#D6E8F2"
+  ],
+  [
+   "it's actually happening 🥳",
+   1.3,
+   90,
+   1330,
+   -3,
+   "#F6E7B8"
+  ],
+  [
+   "flights done ✈️",
+   1.9,
+   560,
+   1480,
+   4,
+   "#F9DCCB"
+  ]
+ ],
+ "stamp1": {
+  "text": "BOOKED ✓",
+  "at": 2.95,
+  "top": 1350,
+  "left": 170
+ },
+ "cards": [
+  [
+   "Lisbon",
+   "🇵🇹",
+   "#F9DCCB",
+   -8,
+   120,
+   420
+  ],
+  [
+   "Prague",
+   "🏰",
+   "#D6E8F2",
+   6,
+   560,
+   380
+  ],
+  [
+   "Seville",
+   "☀️",
+   "#F6E7B8",
+   -3,
+   330,
+   300
+  ],
+  [
+   "Porto",
+   "🍷",
+   "#E2EBD9",
+   9,
+   620,
+   560
+  ]
+ ],
+ "cardTimes": [
+  3.36,
+  3.8,
+  4.12,
+  4.56
+ ],
+ "stamp2": {
+  "text": "ALL FREE ✓",
+  "at": 5.5
+ },
+ "logoLine": "Group trips, actually taken.",
+ "logoCta": "Launching early 2027",
+ "vo": "vo.mp3"
+}
