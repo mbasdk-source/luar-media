@@ -2,6 +2,8 @@
 
 Decided 24 Dec 2026, after Max noticed our English content was reaching the wrong countries ("Ok you decide what to do with this information"). Applies to Instagram and TikTok.
 
+Changed 25 Dec 2026: the US and Canada are target markets next to the UK and Ireland. Max: "Make sure we also create content for other markets. US and Canada for instance. If we post anything we should also target them as audience". This replaces the 24 Dec rule "UK and Ireland only".
+
 ## What we measured (24 Dec 2026)
 
 | | Who saw it |
@@ -14,12 +16,32 @@ Paid delivery drifts to the cheapest country it is allowed to use. Unpaid TikTok
 
 ## Rules
 
-1. **English ads run in the UK and Ireland only.** Never put them in an ad set with other countries. These rules give no permission to spend: every spend still needs Max's yes.
-2. **TikTok Promote always uses a Custom audience** with the countries picked by hand (UK and Ireland for English videos). Never Automatic.
-3. **Name UK and Irish cities in unpaid posts.** Where a video names home cities, at least one friend lives in the UK or Ireland (London, Manchester, Edinburgh, Dublin...), in the hook or on screen, in the caption and in one hashtag. The other friends and the destination still vary around the world, as Max asked on 20 Dec. Do not force a city into a video that names none; put it in the caption instead.
-4. **One account per app, in English.** People who moved to Madrid, Barcelona or Berlin are our audience too, so unpaid views there are not wasted.
-5. **Spanish or German only inside the test below.** Such a post always says that the app is in English.
-6. **Every results check splits by country**, paid and unpaid apart. Paid: TikTok `report_integrated_get`, `report_type` AUDIENCE, `data_level` AUCTION_ADVERTISER, dimensions `advertiser_id` + `country_code`; Meta through Windsor `facebook` with the `country` field. Unpaid TikTok: Windsor `tiktok_organic`, `video_audience_countries_country` and `_percentage` (often empty under a few hundred views).
+1. **English ads run in the US, Canada, the UK and Ireland.** Two ad sets with half the budget each: US + Canada, and UK + Ireland. Under about EUR 10 in total the budget is too small to split, so use one ad set with all four and report the split. Never add other countries. These rules give no permission to spend: every spend still needs Max's yes.
+2. **TikTok Promote always uses a Custom audience** with the US, Canada, the UK and Ireland picked by hand. Never Automatic.
+3. **Name cities from the target markets in unpaid posts.** Where a video names home cities, at least one friend lives in the US, Canada, the UK or Ireland, and that city is on screen, in the caption and in one hashtag. Of every four videos in a row on a channel, at least two have a friend in the US or Canada (New York, Chicago, Austin, Toronto, Vancouver...) and at least one has a friend in the UK or Ireland. One video can do both (New York and London). The other friends and the destination still vary around the world. Do not force a city into a video that names none; put it in the caption instead.
+4. **Write hooks that work on both sides of the Atlantic.**
+   - Say "trip", "bachelor party" and "bachelorette", not "holiday", "stag" or "hen".
+   - Write dates as words ("April 23 to 25"), never 23/4.
+   - "Erasmus" means little in North America. Keep Erasmus videos for Europe, and use "study abroad" when the group is American or Canadian.
+   - Good North American angles: college friends who moved to different cities, hometown friends, and long weekends. 2027 dates: MLK Day (US) Mon January 18, Presidents' Day (US) and Family Day (most of Canada) Mon February 15, Victoria Day (Canada) Mon May 24, Memorial Day (US) Mon May 31.
+   - Every route named on screen is direct and checked. No prices, and never say the app is out already.
+5. **One account per app, in English.** People who moved to Madrid, Barcelona or Berlin are our audience too, so unpaid views there are not wasted.
+6. **Spanish or German only inside the test below.** Such a post always says that the app is in English.
+7. **Every results check splits by country**, paid and unpaid apart. Paid: TikTok `report_integrated_get`, `report_type` AUDIENCE, `data_level` AUCTION_ADVERTISER, dimensions `advertiser_id` + `country_code`; Meta through Windsor `facebook` with the `country` field. Unpaid TikTok: Windsor `tiktok_organic`, `video_audience_countries_country` and `_percentage` (often empty under a few hundred views).
+
+## Posting time
+
+| Madrid | London | New York, Toronto | Los Angeles, Vancouver |
+|---|---|---|---|
+| 19:00 (now) | 18:00 | 13:00 | 10:00 |
+| 21:00 | 20:00 | 15:00 | 12:00 |
+| 23:00 | 22:00 | 17:00 | 14:00 |
+
+**Keep 19:00 for now.** It is early evening in the UK and lunchtime on the US East Coast. Published studies disagree on the best hour, and so far our unpaid viewers are mostly in Europe, so a later slot would give up a good hour there without proof that North America is watching. Ads are not affected: they run all day in each country.
+
+**When to test 23:00:** once the US and Canada are at least a quarter of unpaid viewers on videos with country data. Then post four videos with North American friends at 23:00 and compare unpaid views and watch time with four at 19:00. The weekly review checks this.
+
+**What we cannot control:** nobody can choose the countries for an unpaid post. City names, wording and hashtags only help. Only paid posts can be aimed.
 
 ## Spanish and German caption test (January 2027)
 
