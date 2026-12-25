@@ -8,7 +8,7 @@ Short vertical videos (1080x1920, 30 fps) drawn in code. Each film has its own l
 | pause | 10.2 s loop | 70s game show reel | Funk, no voice | 26 Dec |
 | boss | 12 s | Pixel-art video game | Chiptune, no voice | 27 Dec |
 | receipt | 11.2 s | Till receipt printing | Bossa nova, no voice | 28 Dec |
-| countdown | 11.5 s | Full-colour number countdown, fireworks | Voice, brass and samba | New Year's Eve |
+| countdown | 15 s | Full-colour number countdown, fireworks | Voice (Lara), indie-pop party track | New Year's Eve |
 
 Build one from this folder: `./lib/build.sh <film> tt` or `ig` (the follow line shows @luarapp on TikTok, @luarapp.app on Instagram; frames, sound effects, mix). Stills only: `node lib/render.js <film> stills 0 2 5`.
 The `departures` files were lowered by 2.4 dB after the mix, to about -14 LUFS.
