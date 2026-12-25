@@ -2,7 +2,7 @@
 
 Decided 24 Dec 2026, after Max noticed our English content was reaching the wrong countries ("Ok you decide what to do with this information"). Applies to Instagram and TikTok.
 
-Changed 25 Dec 2026: the US and Canada are target markets next to the UK and Ireland. Max: "Make sure we also create content for other markets. US and Canada for instance. If we post anything we should also target them as audience". This replaces the 24 Dec rule "UK and Ireland only".
+Changed 25 Dec 2026: the US and Canada are target markets next to the UK and Ireland. Max: "Make sure we also create content for other markets. US and Canada for instance. If we post anything we should also target them as audience". This replaces the 24 Dec rule "UK and Ireland only". Later the same day Max added: "I also would like something in Germany and in Spain. but this can not land on our insta and tiktok page". So German and Spanish cities join the rotation in our English posts, and German and Spanish versions run only as ads that stay off our pages.
 
 ## What we measured (24 Dec 2026)
 
@@ -18,15 +18,17 @@ Paid delivery drifts to the cheapest country it is allowed to use. Unpaid TikTok
 
 1. **English ads run in the US, Canada, the UK and Ireland.** Two ad sets with half the budget each: US + Canada, and UK + Ireland. Under about EUR 10 in total the budget is too small to split, so use one ad set with all four and report the split. Never add other countries. These rules give no permission to spend: every spend still needs Max's yes.
 2. **TikTok Promote always uses a Custom audience** with the US, Canada, the UK and Ireland picked by hand. Never Automatic.
-3. **Name cities from the target markets in unpaid posts.** Where a video names home cities, at least one friend lives in the US, Canada, the UK or Ireland, and that city is on screen, in the caption and in one hashtag. Of every four videos in a row on a channel, at least two have a friend in the US or Canada (New York, Chicago, Austin, Toronto, Vancouver...) and at least one has a friend in the UK or Ireland. One video can do both (New York and London). The other friends and the destination still vary around the world. Do not force a city into a video that names none; put it in the caption instead.
+3. **Name cities from the target markets in unpaid posts.** Where a video names home cities, at least one friend lives in one of our markets (US, Canada, UK, Ireland, Germany, Spain), and that city is on screen, in the caption and in one hashtag. Of every four videos in a row on a channel, at least two have a friend in the US or Canada (New York, Chicago, Austin, Toronto, Vancouver...) at least one has a friend in the UK or Ireland, and at least one has a friend in Germany or Spain (Berlin, Munich, Madrid, Barcelona...). One video can cover several (New York, London and Berlin, or Madrid and Berlin). The other friends and the destination still vary around the world. Do not force a city into a video that names none; put it in the caption instead.
 4. **Write hooks that work on both sides of the Atlantic.**
    - Say "trip", "bachelor party" and "bachelorette", not "holiday", "stag" or "hen".
    - Write dates as words ("April 23 to 25"), never 23/4.
    - "Erasmus" means little in North America. Keep Erasmus videos for Europe, and use "study abroad" when the group is American or Canadian.
    - Good North American angles: college friends who moved to different cities, hometown friends, and long weekends. 2027 dates: MLK Day (US) Mon January 18, Presidents' Day (US) and Family Day (most of Canada) Mon February 15, Victoria Day (Canada) Mon May 24, Memorial Day (US) Mon May 31.
    - Every route named on screen is direct and checked. No prices, and never say the app is out already.
-5. **One account per app, in English.** People who moved to Madrid, Barcelona or Berlin are our audience too, so unpaid views there are not wasted.
-6. **Spanish or German only inside the test below.** Such a post always says that the app is in English.
+5. **One account per app, in English.** German and Spanish cities appear in English posts. No separate German or Spanish accounts until the app speaks those languages. Duolingo works the same way round: its English global account also covers the UK, and Germany got its own account with a local agency behind it ([W&V](https://www.wuv.de/Themen/Social-Media/Duolingo-Deutschland-wird-auf-Tiktok-zur-viralen-Sensation)). Local accounts need local people and a local product.
+6. **German and Spanish versions are ads only, never posts.** Each runs in one country in its own ad set, and always says that the app is in English.
+   - Instagram: upload the video as an ad (Windsor `create_ad_video` with `video_url`, then `create_ad`). It is shown to the chosen country and does not appear on our grid. Never use "boost post" for these, because that needs a public post.
+   - TikTok: Promote needs a public video on our page, so never use it for these. TikTok Ads Manager has an "Only show as ad" option, but the guides describe it for business accounts and ours is personal. Not tested yet, so German and Spanish start on Instagram.
 7. **Every results check splits by country**, paid and unpaid apart. Paid: TikTok `report_integrated_get`, `report_type` AUDIENCE, `data_level` AUCTION_ADVERTISER, dimensions `advertiser_id` + `country_code`; Meta through Windsor `facebook` with the `country` field. Unpaid TikTok: Windsor `tiktok_organic`, `video_audience_countries_country` and `_percentage` (often empty under a few hundred views).
 
 ## Posting time
@@ -52,4 +54,4 @@ Paid delivery drifts to the cheapest country it is allowed to use. Unpaid TikTok
 - **Set-up:** four Instagram ad sets, one country each: Spain in Spanish, Spain in English, Germany in German, Germany in English. Same ages (20-35), placements, days and budget, so language is the only difference. Never mixed countries.
 - **Budget to ask for:** EUR 20 in total, EUR 5 per ad set, over four days (proposed 13 to 16 Jan). Nothing runs before Max says yes.
 - **Read:** cost per website click first, then the share watched to the end. Sign-ups are reported, but at this size they will be too few to decide on.
-- **Decision:** a language wins if its cost per click is at least 30% lower than English in the same country and its watch-through is not worse. A winner gets localised captions on the best video each month. No clear winner means we stay in English. Separate Spanish or German accounts are considered only after a win, and after the app supports the language.
+- **Decision:** a language wins if its cost per click is at least 30% lower than English in the same country and its watch-through is not worse. A winner gets localised captions on the best video each month. No clear winner means we stay in English. Separate Spanish or German accounts are considered only after the app supports the language.
