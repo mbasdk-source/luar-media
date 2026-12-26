@@ -43,7 +43,7 @@ When someone opens @luarapp after a good video, the page must say in two seconds
 
 **Three content pillars, rotated so that no two neighbouring days share a pillar:**
 - **A. "Where should friends meet?" (the series, the follow engine).** Two cities (taken from comments whenever possible) lead to one meeting city with checked direct flights, the weekend, and why it works. Numbered parts. TikTok recommends part 2 to people who watched part 1, which is the strongest follow driver.
-- **B. Occasions (aspiration).** Erasmus reunion, bachelor or hen party, birthday weekend, New Year trip, marathon weekend. The trip the group will take in 2027.
+- **B. Occasions (aspiration).** Erasmus reunion, bachelor or bachelorette party, birthday weekend, New Year trip, marathon weekend. The trip the group will take in 2027.
 - **C. Friend-group comedy (shares).** POV jokes every group knows: the organiser, the friend who never answers, "final boss: picking a date". Luar is the punchline, never the whole video. Use these at most twice a week.
 
 **Profile setup (Max does these by hand):**
@@ -60,11 +60,14 @@ When someone opens @luarapp after a good video, the page must say in two seconds
 - Read results per video: average watched as a share of length, watched to end, shares, profile views and follows. Aim for 50% average watched first, then 70%. Compare pillars, not single videos.
 - The 4 Jan check (trig_01QSAKDMbLgRryRpCUJxJ9em) keeps its rule (more than 1,000 views, 10 or more follows, or a sign-up: keep going TikTok-first). Add this test: if any video has 1,000 or more views but 0 profile views, fix the ending and the profile before making more videos of that kind.
 
-## 5a. Countries (added 25 Dec 2026)
+## 5a. Countries (updated 26 Dec 2026, Max's words of 25 Dec)
 
-Full rules: `playbook/COUNTRIES.md` (branch `claude/project-thread-qmd8yq` until merged).
-- Our English videos are aimed at the **UK and Ireland**. Where a video names home cities, at least one friend lives there (London, Manchester, Edinburgh, Dublin...), and that city is on screen, in the caption and in one hashtag. The other friends and the destination still vary around the world. If a video names no home city, don't force one on screen: name a UK or Irish city in the caption.
-- **TikTok Promote always uses a Custom audience with the UK and Ireland picked, never Automatic.**
+Replaces the "UK and Ireland only" rule of 24 Dec. Full rules: `playbook/COUNTRIES.md` (branch `claude/project-thread-qmd8yq` until merged).
+- Our English videos are for friends in the **US, Canada, the UK, Ireland, Germany and Spain**. Where a video names home cities, at least one is in one of those countries, and that city is on screen, in the caption and in one hashtag. The other friends and the destination still vary around the world. If a video names no home city, don't force one on screen: name a city from these countries in the caption.
+- Of every four videos in a row: at least two have a friend in the US or Canada, at least one in the UK or Ireland, and at least one in Germany or Spain. One video can cover several.
+- Wording works on both sides of the Atlantic: "trip", "bachelor party", "bachelorette"; dates as words ("April 23 to 25"); "study abroad" instead of Erasmus when the group is American or Canadian.
+- German and Spanish versions are ads only, never posts on our page.
+- **TikTok Promote always uses a Custom audience with the US, Canada, the UK and Ireland picked, never Automatic.**
 
 ## 6. Don'ts
 
