@@ -34,13 +34,16 @@ document `meta/goals` (shown on the Goals tab), baseline 8 Dec 2026 (16 follower
 | Milestone | Date | Targets |
 |---|---|---|
 | First traction | 31 Dec 2026 | 25 sign-ups, 60 followers, average Reel reach 400 |
-| The Erasmus moment | 31 Jan 2027 | 100 sign-ups, 200 followers, average Reel reach 1,000 |
-| Launch-ready audience | 28 Feb 2027 | 300 sign-ups, 50 of them from a friend's shared link, 500 followers |
-| Launch: groups using the app | launch + 30 days (about 30 Apr 2027) | 500 sign-ups, 150 people who started or joined a trip, 1,000 followers |
-| First paying customers | about 30 Jun 2027 | 300 active users, 30 paying Pro subscribers |
+| The Erasmus moment | 31 Jan 2027 | 25 sign-ups, 60 followers, average Reel reach 300, 200 TikTok followers, 10,000 free TikTok views in 30 days |
+| Launch-ready audience | 28 Feb 2027 | 75 sign-ups, 15 of them from a friend's shared link, 150 followers, 400 TikTok followers |
+| Launch: groups using the app | launch + 30 days (about 30 Apr 2027) | 200 sign-ups, 60 people who started or joined a trip, 300 followers, 1,000 TikTok followers |
+| First paying customers | about 30 Jun 2027 | 120 active users, 12 paying Pro subscribers |
 
-These are estimates from a standing start, not benchmarks. Recalibrate them on 28 Dec once new Reels
-have real numbers, and after that only with a dated reason in the learning log.
+**Recalibrated once on 28 Dec 2026**, as planned. Why: 6 sign-ups in 30 days and none since 11 Dec, best
+week 3; average Reel reach 93. The first milestone stays as set and is recorded as missed. The old
+targets were 100/300/500 sign-ups, 200/500/1,000 followers, Reel reach 1,000, 50 shared sign-ups,
+150 then 300 active and 30 paying. From here, change a target only with a dated reason in the learning
+log, and never change one Max set himself (`targetsBy: Max`).
 
 **Pace check (every Monday review):**
 1. Update each metric's `current` in `meta/goals` (sign-ups: total from public.waitlist; shareSignups:
@@ -166,12 +169,17 @@ brought 36 site clicks at EUR 0.11 each, and the explainer Stories earned all ou
 
 ## 20 Dec 2026 rules (Max): these win over anything older above (added 21 Dec 2026)
 
-- **House style (20 Dec 2026):** every new Reel and TikTok is built from `templates/reel_kinetic/` and
-  follows its STYLE.md: 8-10 s (never over 15 s), the whole one-line hook big on frame 0, words punch
-  with the AI voice, 1-2 playful props, a fast turn to the answer line, a ~2 s logo beat
-  ("Launching early 2027 · luarapp.app") instead of the 6.2 s end card, hard cut back to frame 0, upbeat
-  bed, cream and pastels, no dark screens, no AI-generated people. This replaces the frame-0 Europe-map
-  rule, the 6.2 s end card and "under 15 s" as the target length.
+- **Every video looks different (Max, 23 Dec 2026; replaces the one kinetic house style of 20 Dec):**
+  each new Reel and TikTok gets its own look, its own music and its own opening, never the same as
+  either of the last two. Kinetic is one option among many. Used looks and examples: `films/README.md`
+  (branches claude/project-thread-9b4j5m and 9g3htl). Still true from 20 Dec: 8-15 s, the whole one-line
+  hook big on frame 0, one idea, a short logo beat ("Launching early 2027 · luarapp.app") instead of the
+  6.2 s end card, no dark plain screens, no AI-generated people. No frame-0 Europe-map rule.
+- **A voice explains what we see (Max, 24 Dec 2026):** text-led films need a voice that says what the
+  video shows and what Luar is.
+- **Vary the answer line and ask more questions (Max, 25 Dec 2026):** don't end every video on "Luar
+  finds the weekend you're all free". Make more posts people can answer ("Which one are you?",
+  this-or-that).
 - **Audience split (20 Dec 2026):** feed Reels are for new people (trial Reels where allowed, else off
   the grid on the Reels tab; judged on non-follower reach, sends, follows). Followers get a weekly
   "Story (you post): Building Luar" from real merged product work (judged on replies, profile taps,
@@ -182,10 +190,43 @@ brought 36 site clicks at EUR 0.11 each, and the explainer Stories earned all ou
 - **Paid ads paused (20 Dec 2026):** no paid spend of any kind until Max says so. The "Paid, small"
   growth lever and the January Story ads are on hold. The review diagnoses why site visitors don't
   sign up instead.
-- **TikTok (20 Dec 2026):** @luarapp, organic only, about 3 posts a week at 19:00 Madrid, house style,
-  posted by Max by hand with TikTok's AI-generated content toggle on (Windsor's TikTok posting is
-  refused). Keep-or-change call on Mon 4 Jan 2027: keep if any video passes ~1,000 views, 10+ follows
-  or any TikTok sign-up; under ~300 views each means change the format, not quit.
+- **TikTok (20 Dec 2026, updated 28 Dec):** @luarapp, one video a day at 19:00 Madrid (22 Dec to 11 Jan).
+  Approved videos post themselves through Windsor since 23 Dec; set `is_ai_generated` when the voice,
+  music or images are AI. Full rules: `tiktok/PLAYBOOK.md` (branch claude/project-thread-9g3htl).
+  Keep-or-change call on Mon 4 Jan 2027: keep if any video that never had a Promote passes ~1,000 views,
+  or 10+ free follows, or any TikTok sign-up; under ~300 views each means change the format, not quit.
+- **TikTok is in every analysis (Max, 21 Dec 2026):** reviews, funnel and goals cover both channels.
+- **Paid and free apart (Max, 24 Dec 2026):** split every number, judge ideas on free numbers only, and
+  judge each paid run on cost per click, follow and sign-up. TikTok Promote is read through TikTok for
+  Business; Meta ads through Windsor. See the 28 Dec lesson on spillover before calling a view free.
+- **Countries (Max, 25 Dec 2026):** US and Canada, UK and Ireland, Germany and Spain. Rules and city
+  rotation: `playbook/COUNTRIES.md` (branch claude/project-thread-qmd8yq).
+
+### Lessons, week of 21-27 Dec 2026 (weekly review 28 Dec)
+
+- **A Promote contaminates "free" views.** The departures TikTok showed 3,968 views beyond the paid ones,
+  but 98% of all its viewers were in the Latin American countries the Promote ran in; the pause video
+  93%. The four TikToks that never had a Promote got 113, 276, 286 and 312. So judge a boosted video's
+  free reach only by viewers in countries where the Promote did not run. This corrects the 24 Dec
+  reading that departures "worked without paying".
+- **Promotes with no countries picked go to Latin America.** EUR 22.49 bought 25,986 plays, 45 profile
+  visits and 138 follows, 96% of the spend in Peru, Mexico, Colombia, Argentina and Chile, with 0
+  shares, 0 comments and 0 sign-ups. Don't repeat it.
+- **Third link-click ad with no sign-up.** The EUR 7.87 Christmas ad: 2,022 reached, 71 clicks (EUR 0.11),
+  46 page loads, 0 sign-ups. 90% of the spend did land in the UK, Ireland and Canada, so targeting works
+  and the visit is what fails. Strangers don't sign up; the explainer and founder Stories of 10-11 Dec
+  brought 17 visitors and 2 sign-ups.
+- **The page is fixed technically, not in words.** The landing fix is live, but the big headline is a chat
+  line and what Luar does sits in small text. Only 19% of ad visitors stayed over 10 seconds.
+  Recommended (Max decides, it's in luarapp): headline "Luar finds the weekend you're all free, and
+  where to meet."
+- **Show the point at once.** Departures board: 6.8 s of 12 s watched, the best share so far. Slow scene
+  openings failed: gift box 77% skipped in 3 s, Erasmus chat room 1.6 s of 13 s.
+- **Off-grid Reels reached 26 and 28** without an ad, against 107-127 for the earlier grid Reels. Small
+  sample over Christmas. If the 31 Dec and 3 Jan Reels both stay under 50, put Reels back on the grid.
+- **Check the calendar before using an event.** Entry for the Berlin Marathon on 26 Sep 2027 closed on
+  12 Nov 2026, so "sign-up season" was wrong for a January Reel.
+- No Instagram or TikTok ranking change was confirmed this week (searched 28 Dec).
 
 ### Lessons, week of 14-20 Dec 2026 (weekly review 21 Dec)
 
