@@ -5,6 +5,7 @@ set -euo pipefail; F=$1; export APP=${2:-tt}; O=$F/$F-$APP; case $F in
  countdown) T=11.5;;
  belt) T=10; MS=0; MV=-7; VO="[3:a]aresample=48000,highpass=f=80,volume=6dB,apad[v];";;
  stickers) T=10.9; MS=0; MV=-8; VO="[3:a]aresample=48000,highpass=f=80,volume=8dB,apad[v];";;
+ snowglobe) T=9.6; G=-1.3; MS=0; MV=-10; VO="[3:a]aresample=48000,highpass=f=80,volume=7dB,apad[v];";;
  fridge) T=9; MS=0; MV=-9; VO="[3:a]aresample=48000,highpass=f=80,volume=7dB,apad[v];";;
  pause) T=10.24; MS=0; MV=-6; VO="";; receipt) T=11.2; EX="atempo=0.88,"; MS=0; MV=-2; VO="";; boss) T=12; MS=0; MV=-5; VO="";; esac
 [ -n "${REUSE:-}" ] || { rm -rf /tmp/f/$F-$APP; node lib/render.js $F all /tmp/f/$F-$APP; }; ENC=(-c:v libx264 -profile:v high -pix_fmt yuv420p -crf 17 -preset medium -c:a aac -b:a 256k -t $T -movflags +faststart)
@@ -14,5 +15,5 @@ if [ $F = countdown ]; then # no voice and no synth effects: the track plus reco
 python3 lib/sfx.py $F
 IN=(-framerate 30 -i /tmp/f/$F-$APP/%04d.jpg -i $F/music.mp3 -i $F/sfx.wav); FC="${VO}[1:a]atrim=start=$MS,asetpts=PTS-STARTPTS,aresample=48000,volume=${MV}dB,${EX:-}afade=t=out:st=$(python3 -c "print($T-.35)"):d=0.35,apad[m0];[2:a]aformat=channel_layouts=stereo,apad[s];"
 if [ -n "$VO" ]; then IN+=(-i $F/vo-raw.mp3); FC+="[v]aformat=channel_layouts=stereo,asplit[va][vb];[m0][va]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=300[m];[m][s][vb]amix=3:normalize=0"; else FC+="[m0][s]amix=2:normalize=0"; fi
-ffmpeg -y -v error "${IN[@]}" -filter_complex "$FC,atrim=0:$T,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89,aresample=48000[a]" -map 0:v -map "[a]" "${ENC[@]}" $O.mp4
+ffmpeg -y -v error "${IN[@]}" -filter_complex "$FC,atrim=0:$T,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89,volume=${G:-0}dB,aresample=48000[a]" -map 0:v -map "[a]" "${ENC[@]}" $O.mp4
 cp /tmp/f/$F-$APP/0036.jpg $F/cover.jpg; ffmpeg -hide_banner -i $O.mp4 -af ebur128 -f null - 2>&1 | grep -E "Duration|I:|Video:" | tail -3
