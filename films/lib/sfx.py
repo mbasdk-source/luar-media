@@ -1,6 +1,6 @@
 # Synthesised sound effects per film -> <film>/sfx.wav (48 kHz mono). Usage: python3 lib/sfx.py <film>
 import sys,wave,numpy as np
-S=48000;r=np.random.default_rng(7);film=sys.argv[1];T={'departures':12,'countdown':11.5,'pause':10.24,'receipt':11.2,'boss':12,'belt':10,'stickers':10.9,'fridge':9,'snowglobe':9.6}[film]
+S=48000;r=np.random.default_rng(7);film=sys.argv[1];T={'departures':12,'countdown':11.5,'pause':10.24,'receipt':11.2,'boss':12,'belt':10,'stickers':10.9,'fridge':9,'snowglobe':9.6,'plates':10.8}[film]
 o=np.zeros(int((T+1)*S))
 def put(t,x,v=1):
     i=int(t*S);x=x[:max(0,len(o)-i)];o[i:i+len(x)]+=x*v
@@ -75,4 +75,14 @@ if film=='snowglobe':
     put(4.95,tone(150,.12,24),.3)
     for a in (6.45,6.65): put(a,tone(190,.12,26),.35);put(a,glass(1175+a*20),.07)
     put(7.3,sweep(500,1100,.12),.12);put(8.85,whoosh(.55),.24);put(9.35,glass(1318),.07)
+if film=='plates':
+    clink=lambda f,v=1:tone(f,.5,9,(1,0,.5,0,.25))*v
+    put(0,clink(1760),.16);put(0,tone(110,.2,16),.35);put(0,noise(.05,80,3),.2)
+    for a in (2.0,3.1,4.4,4.85): put(a,sweep(420,760,.1),.14);put(a+.03,clink(1400+a*120),.08)
+    k=1.4
+    while k<5.4: put(k,clink(2100+r.random()*500),.03+.05*(k-1.4)/4);k+=max(.09,.42-.09*(k-1.4))
+    put(5.42,sweep(1500,350,.7),.13);put(5.5,noise(.35,9,3),.22);put(5.8,tone(98,.25,14),.4)
+    for i,a in enumerate((6.45,6.75,7.05,7.32)): put(a,clink((1047,1319,1568,2093)[i]),.26);put(a,noise(.04,110,2),.3);put(a+.02,tone(160,.1,28),.25)
+    for i,f in enumerate((1047,1319,1568,2093)): put(7.8+i*.06,tone(f,.8,4,(1,.3)),.11)
+    put(7.8,noise(.5,8,2),.2);put(8.66,whoosh(.25),.16);put(9.0,sweep(500,1100,.12),.12);put(10.1,whoosh(.6),.26);put(10.72,clink(1568),.08)
 o=np.clip(o[:int(T*S)],-1,1);w=wave.open(f'{film}/sfx.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(S);w.writeframes((o*32000).astype('<i2').tobytes())
