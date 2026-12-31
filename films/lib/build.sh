@@ -7,6 +7,7 @@ set -euo pipefail; F=$1; export APP=${2:-tt}; O=$F/$F-$APP; case $F in
  stickers) T=10.9; MS=0; MV=-8; VO="[3:a]aresample=48000,highpass=f=80,volume=8dB,apad[v];";;
  snowglobe) T=9.6; G=-1.3; MS=0; MV=-10; VO="[3:a]aresample=48000,highpass=f=80,volume=7dB,apad[v];";;
  plates) T=10.8; G=-0.7; MS=0; MV=-9; VO="[3:a]aresample=48000,highpass=f=80,volume=7dB,apad[v];";;
+ foosball) T=10.7; MS=0; MV=-8; VO="[3:a]aresample=48000,highpass=f=80,volume=7dB,apad[v];";;
  fridge) T=9; MS=0; MV=-9; VO="[3:a]aresample=48000,highpass=f=80,volume=7dB,apad[v];";;
  pause) T=10.24; MS=0; MV=-6; VO="";; receipt) T=11.2; EX="atempo=0.88,"; MS=0; MV=-2; VO="";; boss) T=12; MS=0; MV=-5; VO="";; esac
 [ -n "${REUSE:-}" ] || { rm -rf /tmp/f/$F-$APP; node lib/render.js $F all /tmp/f/$F-$APP; }; ENC=(-c:v libx264 -profile:v high -pix_fmt yuv420p -crf 17 -preset medium -c:a aac -b:a 256k -t $T -movflags +faststart)

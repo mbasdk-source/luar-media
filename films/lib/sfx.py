@@ -1,6 +1,6 @@
 # Synthesised sound effects per film -> <film>/sfx.wav (48 kHz mono). Usage: python3 lib/sfx.py <film>
 import sys,wave,numpy as np
-S=48000;r=np.random.default_rng(7);film=sys.argv[1];T={'departures':12,'countdown':11.5,'pause':10.24,'receipt':11.2,'boss':12,'belt':10,'stickers':10.9,'fridge':9,'snowglobe':9.6,'plates':10.8}[film]
+S=48000;r=np.random.default_rng(7);film=sys.argv[1];T={'departures':12,'countdown':11.5,'pause':10.24,'receipt':11.2,'boss':12,'belt':10,'stickers':10.9,'fridge':9,'snowglobe':9.6,'plates':10.8,'foosball':10.7}[film]
 o=np.zeros(int((T+1)*S))
 def put(t,x,v=1):
     i=int(t*S);x=x[:max(0,len(o)-i)];o[i:i+len(x)]+=x*v
@@ -85,4 +85,18 @@ if film=='plates':
     for i,a in enumerate((6.45,6.75,7.05,7.32)): put(a,clink((1047,1319,1568,2093)[i]),.26);put(a,noise(.04,110,2),.3);put(a+.02,tone(160,.1,28),.25)
     for i,f in enumerate((1047,1319,1568,2093)): put(7.8+i*.06,tone(f,.8,4,(1,.3)),.11)
     put(7.8,noise(.5,8,2),.2);put(8.66,whoosh(.25),.16);put(9.0,sweep(500,1100,.12),.12);put(10.1,whoosh(.6),.26);put(10.72,clink(1568),.08)
+if film=='foosball':
+    knock=lambda v=1:(tone(330+r.random()*60,.09,45,(1,.6,.3))+noise(.09,110,2)*.8+tone(120,.09,40))*v
+    for a in (0,.48,.95,1.5,2.14,2.68,3.21,3.75): put(a,knock(),.34)
+    put(4.6,knock(.5),.3)
+    for a in (2.14,2.68,3.21,3.75): put(a+.02,sweep(420,900,.1),.10)
+    for d in (0,.2): put(4.36+d,(np.sin(2*np.pi*2350*tt(.16)+4*np.sin(2*np.pi*38*tt(.16)))*np.minimum(1,tt(.16)*200)*np.minimum(1,(.16-tt(.16))*60)),.11)
+    put(4.45,whoosh(.45),.2)
+    for i,a in enumerate((4.95,5.12,5.29,5.46,5.63,5.8)): put(a,tone(784*2**(i*2/12),.3,11,(1,.3)),.12);put(a,noise(.03,120,3),.12)
+    put(5.98,knock(1.3),.42);put(5.98,whoosh(.45),.3)
+    put(6.42,tone(75,.45,9),.55);put(6.42,noise(.5,8,4),.3)
+    c=noise(2.2,0,6)*np.minimum(1,tt(2.2)*5)*np.exp(-1.5*tt(2.2))*(1+.35*np.sin(2*np.pi*7*tt(2.2)));put(6.45,c,.10)
+    for i,a in enumerate((6.97,7.04,7.11,7.18,7.25)): put(a,sweep(700+i*90,1300+i*90,.07),.07)
+    put(8.48,whoosh(.25),.15);put(9.95,whoosh(.55),.24)
+    for a in (10.2,10.36,10.5): put(a,knock(.4),.2)
 o=np.clip(o[:int(T*S)],-1,1);w=wave.open(f'{film}/sfx.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(S);w.writeframes((o*32000).astype('<i2').tobytes())
