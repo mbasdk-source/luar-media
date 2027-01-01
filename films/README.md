@@ -14,6 +14,7 @@ Short vertical videos (1080x1920, 30 fps) drawn in code. Each film has its own l
 | snowglobe | 9.6 s loop | Two snow globes on a shelf clink and become one | Music box and garage beat, voice | 3 Jan, "Where should friends meet?" Part 1 |
 | plates | 10.8 s loop | Circus poster, an octopus spinning four plates (one per friend) | Electro swing, voice | 4 Jan, "POV: you plan every group trip" |
 | foosball | 10.7 s loop | Foosball table from above, six wooden friends on four city rods, lucha masks | Cumbia (written in code, `foosball/music.py`, no credits), voice | 5 Jan, "Bachelor party in 2027?" |
+| pizza | 10.2 s loop | Half-and-half pizza on blue tiles that flip into a mural of Naples | Tarantella (`pizza/music.py`) and a free Kokoro voice (`pizza/voice.py`), no credits | 6 Jan, "Where should friends meet?" Part 2 |
 | countdown | 11.5 s | Full-colour number countdown, fireworks | Voice, brass and samba | New Year's Eve |
 
 Build one from this folder: `./lib/build.sh <film> tt` or `ig` (the follow line shows @luarapp on TikTok, @luarapp.app on Instagram; frames, sound effects, mix). Stills only: `node lib/render.js <film> stills 0 2 5`.

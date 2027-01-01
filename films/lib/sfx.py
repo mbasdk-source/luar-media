@@ -1,6 +1,6 @@
 # Synthesised sound effects per film -> <film>/sfx.wav (48 kHz mono). Usage: python3 lib/sfx.py <film>
 import sys,wave,numpy as np
-S=48000;r=np.random.default_rng(7);film=sys.argv[1];T={'departures':12,'countdown':11.5,'pause':10.24,'receipt':11.2,'boss':12,'belt':10,'stickers':10.9,'fridge':9,'snowglobe':9.6,'plates':10.8,'foosball':10.7}[film]
+S=48000;r=np.random.default_rng(7);film=sys.argv[1];T={'departures':12,'countdown':11.5,'pause':10.24,'receipt':11.2,'boss':12,'belt':10,'stickers':10.9,'fridge':9,'snowglobe':9.6,'plates':10.8,'foosball':10.7,'pizza':10.2}[film]
 o=np.zeros(int((T+1)*S))
 def put(t,x,v=1):
     i=int(t*S);x=x[:max(0,len(o)-i)];o[i:i+len(x)]+=x*v
@@ -99,4 +99,19 @@ if film=='foosball':
     for i,a in enumerate((6.97,7.04,7.11,7.18,7.25)): put(a,sweep(700+i*90,1300+i*90,.07),.07)
     put(8.48,whoosh(.25),.15);put(9.95,whoosh(.55),.24)
     for a in (10.2,10.36,10.5): put(a,knock(.4),.2)
+if film=='pizza':
+    sq=lambda d:noise(d,0,8)*np.minimum(1,tt(d)*12)*np.minimum(1,(d-tt(d))*12)
+    put(0,tone(120,.16,20),.4);put(0,noise(.05,80,3),.3);put(0,sq(.85),.10)
+    for j in range(14): put(.04+j*.06,noise(.02,140,2),.10)
+    put(.84,whoosh(.4),.26);put(1.0,sweep(300,170,.5),.08);put(1.3,tone(880,.12,26,(1,.3)),.12)
+    put(2.75,sweep(170,330,.4),.08);put(3.12,whoosh(.32),.3)
+    put(3.4,tone(72,.5,8),.6);put(3.4,noise(.5,8,4),.35)
+    for i,f in enumerate((880,1109,1319,1760)): put(3.44+i*.05,tone(f,.8,5,(1,.3)),.08)
+    for j in range(14): put(3.46+j*.035,noise(.03,110,2)+tone(1500+r.random()*600,.03,120)*.4,.09)
+    for a in (4.3,4.58): put(a,whoosh(.28),.2);put(a+.26,tone(1319 if a<4.5 else 1760,.4,9,(1,.3)),.12)
+    put(5.45,whoosh(.35),.24);put(5.8,tone(110,.14,22),.35)
+    for i,a in enumerate((6.35,6.49,6.63,6.77)): put(a,sweep(500+i*90,900+i*90,.12),.07);put(a+.29,tone(880*2**((0,4,7,12)[i]/12),.3,11,(1,.3)),.13);put(a+.29,tone(160,.08,35),.25)
+    put(7.9,whoosh(.45),.26);put(8.25,sweep(500,1100,.12),.12)
+    for j in range(18): put(9.5+j*.026,noise(.05,80,3)+tone(190+r.random()*80,.05,50),.11)
+    put(9.75,whoosh(.4),.2);o*=.7
 o=np.clip(o[:int(T*S)],-1,1);w=wave.open(f'{film}/sfx.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(S);w.writeframes((o*32000).astype('<i2').tobytes())
