@@ -1,0 +1,208 @@
+{
+ "_note": "All times in seconds, from the voice-over word timings (generate_speech returns them). Part 1 = hook (the whole line is visible on frame 0), part 2 = answer, then the logo beat.",
+ "vo": "vo.mp3",
+ "end": 8.6,
+ "cut": 3.06,
+ "logo": 6.3,
+ "hook": [
+  [
+   "Every",
+   0
+  ],
+  [
+   "friend",
+   0.4
+  ],
+  [
+   "group",
+   0.76
+  ],
+  [
+   "has",
+   1.0
+  ],
+  [
+   "that",
+   1.24
+  ],
+  [
+   "trip",
+   1.48
+  ],
+  [
+   "they",
+   1.76
+  ],
+  [
+   "never",
+   2.08
+  ],
+  [
+   "took.",
+   2.4
+  ]
+ ],
+ "hookHighlight": "trip",
+ "answer": [
+  [
+   "Luar",
+   3.12
+  ],
+  [
+   "makes",
+   3.6
+  ],
+  [
+   "2027",
+   3.88
+  ],
+  [
+   "the",
+   4.88
+  ],
+  [
+   "year",
+   5.04
+  ],
+  [
+   "you",
+   5.36
+  ],
+  [
+   "take",
+   5.56
+  ],
+  [
+   "it.",
+   5.76
+  ]
+ ],
+ "answerHighlight": "2027",
+ "stickers": [
+  [
+   "Lisbon next summer?? 🇵🇹",
+   0.25,
+   70,
+   330,
+   -5,
+   "#fff"
+  ],
+  [
+   "100% in 🙌",
+   0.6,
+   650,
+   430,
+   4,
+   "#D6E8F2"
+  ],
+  [
+   "let’s pick dates!",
+   0.95,
+   600,
+   1330,
+   -3,
+   "#fff"
+  ],
+  [
+   "👍👍👍",
+   1.3,
+   90,
+   1350,
+   6,
+   "#F9DCCB"
+  ],
+  [
+   "...",
+   1.75,
+   820,
+   1470,
+   0,
+   "#fff"
+  ],
+  [
+   "maybe 2027 😅",
+   2.15,
+   200,
+   1490,
+   -4,
+   "#F6E7B8"
+  ]
+ ],
+ "stamp1": {
+  "text": "NEVER BOOKED",
+  "at": 2.4
+ },
+ "cards": [
+  [
+   "Lisbon",
+   "🇵🇹",
+   "#F9DCCB",
+   -8,
+   120,
+   420
+  ],
+  [
+   "Tokyo",
+   "🌸",
+   "#D6E8F2",
+   6,
+   560,
+   380
+  ],
+  [
+   "Rome",
+   "🍕",
+   "#F6E7B8",
+   -3,
+   330,
+   300
+  ],
+  [
+   "New York",
+   "🗽",
+   "#E2EBD9",
+   9,
+   620,
+   560
+  ],
+  [
+   "Marrakech",
+   "🐪",
+   "#F9DCCB",
+   -10,
+   90,
+   610
+  ],
+  [
+   "Reykjavik",
+   "🌋",
+   "#D6E8F2",
+   4,
+   360,
+   520
+  ],
+  [
+   "Barcelona",
+   "☀️",
+   "#F6E7B8",
+   -5,
+   240,
+   700
+  ]
+ ],
+ "cardTimes": [
+  3.12,
+  3.37,
+  3.62,
+  3.88,
+  4.13,
+  4.38,
+  4.63
+ ],
+ "stamp2": {
+  "text": "BOOKED ✓",
+  "at": 5.62
+ },
+ "logoLine": "Group trips, actually taken.",
+ "logoCta": "Launching early 2027"
+}

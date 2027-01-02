@@ -1,0 +1,181 @@
+{
+ "end": 9.9,
+ "cut": 3.38,
+ "logo": 7.6,
+ "hook": [
+  [
+   "Christmas",
+   0
+  ],
+  [
+   "dinner:",
+   0.56
+  ],
+  [
+   "“We",
+   1.52
+  ],
+  [
+   "should",
+   1.68
+  ],
+  [
+   "do",
+   1.8
+  ],
+  [
+   "a",
+   1.92
+  ],
+  [
+   "trip",
+   2.08
+  ],
+  [
+   "next",
+   2.4
+  ],
+  [
+   "year.”",
+   2.72
+  ]
+ ],
+ "hookHighlight": "trip",
+ "hookSize": 115,
+ "answer": [
+  [
+   "This",
+   3.44
+  ],
+  [
+   "time,",
+   3.68
+  ],
+  [
+   "book",
+   4.24
+  ],
+  [
+   "it.",
+   4.6
+  ],
+  [
+   "Luar",
+   5.12
+  ],
+  [
+   "picks",
+   5.44
+  ],
+  [
+   "the",
+   5.68
+  ],
+  [
+   "weekend",
+   5.76
+  ],
+  [
+   "and",
+   6.36
+  ],
+  [
+   "the",
+   6.52
+  ],
+  [
+   "place.",
+   6.64
+  ]
+ ],
+ "answerHighlight": "book",
+ "answerSize": 100,
+ "answerTop": 960,
+ "stickers": [
+  [
+   "🎄🎄🎄",
+   0.2,
+   70,
+   330,
+   -5,
+   "#E2EBD9"
+  ],
+  [
+   "said that last year 👀",
+   1.2,
+   520,
+   440,
+   4,
+   "#fff"
+  ],
+  [
+   "and the year before",
+   1.8,
+   90,
+   1330,
+   -3,
+   "#F9DCCB"
+  ],
+  [
+   "2027 for real??",
+   2.6,
+   560,
+   1480,
+   4,
+   "#F6E7B8"
+  ]
+ ],
+ "stamp1": {
+  "text": "SAID IT AGAIN",
+  "at": 3.0,
+  "top": 1350,
+  "left": 130
+ },
+ "cards": [
+  [
+   "Vienna",
+   "🎡",
+   "#D6E8F2",
+   -8,
+   120,
+   420
+  ],
+  [
+   "Lisbon",
+   "🇵🇹",
+   "#F9DCCB",
+   6,
+   560,
+   380
+  ],
+  [
+   "Edinburgh",
+   "🏰",
+   "#F6E7B8",
+   -3,
+   330,
+   300
+  ],
+  [
+   "Seville",
+   "☀️",
+   "#E2EBD9",
+   9,
+   620,
+   560
+  ]
+ ],
+ "cardTimes": [
+  5.12,
+  5.44,
+  5.76,
+  6.36
+ ],
+ "stamp2": {
+  "text": "BOOKED ✓",
+  "at": 6.95
+ },
+ "logoLine": "Group trips, actually taken.",
+ "logoCta": "Launching early 2027",
+ "vo": "vo.mp3"
+}

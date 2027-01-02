@@ -1,0 +1,149 @@
+{
+ "end": 9.0,
+ "cut": 3.3,
+ "logo": 6.7,
+ "hook": [
+  [
+   "Friends",
+   0
+  ],
+  [
+   "in",
+   0.48
+  ],
+  [
+   "London",
+   0.72
+  ],
+  [
+   "and",
+   1.16
+  ],
+  [
+   "Berlin.",
+   1.28
+  ],
+  [
+   "Where",
+   2.24
+  ],
+  [
+   "do",
+   2.4
+  ],
+  [
+   "you",
+   2.52
+  ],
+  [
+   "meet?",
+   2.64
+  ]
+ ],
+ "hookHighlight": "meet?",
+ "hookSize": 130,
+ "answer": [
+  [
+   "Lisbon.",
+   3.36
+  ],
+  [
+   "Direct",
+   4.24
+  ],
+  [
+   "flights",
+   4.64
+  ],
+  [
+   "from",
+   4.96
+  ],
+  [
+   "both",
+   5.32
+  ],
+  [
+   "cities.",
+   5.52
+  ]
+ ],
+ "answerHighlight": "Lisbon.",
+ "answerSize": 120,
+ "stickers": [
+  [
+   "PART 1",
+   0.05,
+   70,
+   330,
+   -5,
+   "#F6E7B8"
+  ],
+  [
+   "London 🇬🇧",
+   0.72,
+   600,
+   440,
+   4,
+   "#D6E8F2"
+  ],
+  [
+   "Berlin 🇩🇪",
+   1.28,
+   90,
+   1330,
+   -3,
+   "#F9DCCB"
+  ],
+  [
+   "halfway?? 🤔",
+   2.3,
+   560,
+   1480,
+   4,
+   "#fff"
+  ]
+ ],
+ "stamp1": {
+  "text": "",
+  "at": 0
+ },
+ "cards": [
+  [
+   "Lisbon",
+   "🇵🇹",
+   "#F9DCCB",
+   -6,
+   300,
+   380
+  ],
+  [
+   "from London",
+   "✈️",
+   "#D6E8F2",
+   6,
+   90,
+   560
+  ],
+  [
+   "from Berlin",
+   "✈️",
+   "#E2EBD9",
+   -4,
+   560,
+   600
+  ]
+ ],
+ "cardTimes": [
+  3.36,
+  4.64,
+  5.32
+ ],
+ "stamp2": {
+  "text": "MEET HERE ✓",
+  "at": 5.8
+ },
+ "logoLine": "Comment two cities. Part 2 is yours.",
+ "logoCta": "Launching early 2027",
+ "vo": "vo.mp3"
+}

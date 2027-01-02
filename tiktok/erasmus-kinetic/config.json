@@ -1,0 +1,169 @@
+{
+ "end": 8.4,
+ "cut": 3.06,
+ "logo": 6.1,
+ "hook": [
+  [
+   "The",
+   0
+  ],
+  [
+   "worst",
+   0.24
+  ],
+  [
+   "part",
+   0.56
+  ],
+  [
+   "of",
+   0.76
+  ],
+  [
+   "Erasmus?",
+   0.88
+  ],
+  [
+   "Leaving.",
+   2.08
+  ]
+ ],
+ "hookHighlight": "Leaving.",
+ "hookSize": 140,
+ "answer": [
+  [
+   "Luar",
+   3.12
+  ],
+  [
+   "gets",
+   3.56
+  ],
+  [
+   "your",
+   3.76
+  ],
+  [
+   "Erasmus",
+   3.92
+  ],
+  [
+   "group",
+   4.4
+  ],
+  [
+   "back",
+   4.72
+  ],
+  [
+   "together.",
+   4.96
+  ]
+ ],
+ "answerHighlight": "together.",
+ "answerSize": 128,
+ "stickers": [
+  [
+   "last night out 🥲",
+   0.2,
+   70,
+   330,
+   -5,
+   "#fff"
+  ],
+  [
+   "we HAVE to reunite",
+   0.6,
+   560,
+   440,
+   4,
+   "#D6E8F2"
+  ],
+  [
+   "Lisbon 2027?? 🇵🇹",
+   1.0,
+   520,
+   1530,
+   -3,
+   "#F6E7B8"
+  ],
+  [
+   "😭😭😭",
+   1.5,
+   120,
+   1540,
+   4,
+   "#F9DCCB"
+  ]
+ ],
+ "stamp1": {
+  "text": "SEE YOU SOON?",
+  "at": 2.3,
+  "top": 1350,
+  "left": 150
+ },
+ "cards": [
+  [
+   "Bologna",
+   "🍝",
+   "#F9DCCB",
+   -8,
+   120,
+   420
+  ],
+  [
+   "Kraków",
+   "🏰",
+   "#D6E8F2",
+   6,
+   560,
+   380
+  ],
+  [
+   "Ghent",
+   "🚲",
+   "#F6E7B8",
+   -3,
+   330,
+   300
+  ],
+  [
+   "Valencia",
+   "🍊",
+   "#E2EBD9",
+   9,
+   620,
+   560
+  ],
+  [
+   "Lyon",
+   "🥐",
+   "#F9DCCB",
+   -10,
+   90,
+   610
+  ],
+  [
+   "Lisbon",
+   "🇵🇹",
+   "#F6E7B8",
+   -5,
+   300,
+   640
+  ]
+ ],
+ "cardTimes": [
+  3.12,
+  3.37,
+  3.62,
+  3.92,
+  4.17,
+  4.4
+ ],
+ "stamp2": {
+  "text": "REUNITED ✓",
+  "at": 5.1
+ },
+ "logoLine": "Group trips, planned together.",
+ "logoCta": "Launching early 2027"
+}
